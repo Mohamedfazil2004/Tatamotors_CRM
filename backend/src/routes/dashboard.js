@@ -3,6 +3,11 @@ const db = require('../config/database');
 const { authenticate, authorize } = require('../middleware/auth');
 const router = express.Router();
 
+// GET /api/dashboard - Basic status
+router.get('/', authenticate, (req, res) => {
+  res.json({ success: true, message: 'Dashboard API available. Use /admin or /dealer for stats.' });
+});
+
 // GET /api/dashboard/admin - Full admin dashboard analytics
 router.get('/admin', authenticate, authorize('admin', 'campaign_team'), async (req, res) => {
   try {

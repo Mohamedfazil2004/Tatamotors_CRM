@@ -13,57 +13,46 @@ const PORT = process.env.PORT || 3000;
 
 /* ---------------- CREATE UPLOAD FOLDERS ---------------- */
 const uploadsDir = path.join(__dirname, '..', 'uploads');
-const tempDir = path.join(uploadsDir, 'temp');
-
-[uploadsDir, tempDir].forEach(dir => {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-});
+if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
 /* ---------------- MIDDLEWARE ---------------- */
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || '*',
+  origin: '*',
   credentials: true
 }));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-if (process.env.NODE_ENV === 'development') {
-  app.use(morgan('dev'));
-}
+app.use(morgan('dev'));
 
 app.use('/uploads', express.static(uploadsDir));
 
 /* ---------------- ROUTES ---------------- */
 const authRoutes = require('./routes/auth');
-const leadsRoutes = require('./routes/leads');
-const dealersRoutes = require('./routes/dealers');
-const uploadRoutes = require('./routes/upload');
-const reportsRoutes = require('./routes/reports');
+const leadRoutes = require('./routes/leads');
 const dashboardRoutes = require('./routes/dashboard');
+const checkDealerRoutes = require('./routes/dealers'); // Renamed slightly to avoid confusion with singular/plural
+const reportRoutes = require('./routes/reports');
 const campaignRoutes = require('./routes/campaign');
-const adminRoutes = require('./routes/admin');
+const uploadRoutes = require('./routes/upload');
 
+// Mounting with names requested by user
 app.use('/api/auth', authRoutes);
-app.use('/api/leads', leadsRoutes);
-app.use('/api/dealers', dealersRoutes);
-app.use('/api/upload', uploadRoutes);
-app.use('/api/reports', reportsRoutes);
+app.use('/api/leads', leadRoutes);
 app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/campaign', campaignRoutes);
-app.use('/api/admin', adminRoutes);
+app.use('/api/dealers', checkDealerRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/campaigns', campaignRoutes); // User requested 'campaigns'
+app.use('/api/upload', uploadRoutes);
 
 /* ---------------- HEALTH CHECK ---------------- */
 app.get('/api/health', async (req, res) => {
   try {
-    const [rows] = await db.query('SELECT 1');
+    await db.query('SELECT 1');
     res.json({
       status: "OK",
       database: "HEALTHY",
-      message: "Tata Motors CRM API is running",
-      time: new Date()
+      message: "Tata Motors CRM API is running"
     });
   } catch (error) {
     res.status(503).json({
@@ -74,20 +63,17 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-/* ---------------- ERROR HANDLER ---------------- */
-// IMPORTANT: Error middleware should be last
+/* ---------------- GLOBAL ERROR HANDLER ---------------- */
 app.use(errorMiddleware);
 
 /* ---------------- START SERVER ---------------- */
-const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 Server running in ${process.env.NODE_ENV || 'production'} mode on port ${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Server running on port ${PORT}`);
 });
 
 // Handle unhandled promise rejections
-process.on('unhandledRejection', (err, promise) => {
-  console.log(`Error: ${err.message}`);
-  // Close server & exit process
-  // server.close(() => process.exit(1));
+process.on('unhandledRejection', (err) => {
+  console.log(`Unhandled Rejection: ${err.message}`);
 });
 
 module.exports = app;

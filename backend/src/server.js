@@ -5,46 +5,38 @@ const path = require('path');
 const fs = require('fs');
 require('dotenv').config();
 
+const errorMiddleware = require('./middleware/errorMiddleware');
+const db = require('./config/database');
+
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
-/* ---------------- CREATE UPLOAD FOLDER ---------------- */
-
+/* ---------------- CREATE UPLOAD FOLDERS ---------------- */
 const uploadsDir = path.join(__dirname, '..', 'uploads');
+const tempDir = path.join(uploadsDir, 'temp');
 
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
+[uploadsDir, tempDir].forEach(dir => {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+});
 
 /* ---------------- MIDDLEWARE ---------------- */
-
 app.use(cors({
-  origin: [
-    'http://localhost:3000',
-    'http://localhost:5173',
-    'https://tata-cm.vercel.app',
-    'https://tatacrm-production.up.railway.app'
-  ],
+  origin: process.env.CORS_ORIGIN || '*',
   credentials: true
 }));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(morgan('dev'));
+
+if (process.env.NODE_ENV === 'development') {
+  app.use(morgan('dev'));
+}
 
 app.use('/uploads', express.static(uploadsDir));
 
-/* ---------------- ROOT ROUTE ---------------- */
-
-app.get('/', (req, res) => {
-  res.json({
-    message: "Tata Motors CRM Backend Running 🚀",
-    health: "/api/health"
-  });
-});
-
 /* ---------------- ROUTES ---------------- */
-
 const authRoutes = require('./routes/auth');
 const leadsRoutes = require('./routes/leads');
 const dealersRoutes = require('./routes/dealers');
@@ -64,32 +56,38 @@ app.use('/api/campaign', campaignRoutes);
 app.use('/api/admin', adminRoutes);
 
 /* ---------------- HEALTH CHECK ---------------- */
-
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: "OK",
-    message: "Tata Motors CRM API is running",
-    time: new Date()
-  });
+app.get('/api/health', async (req, res) => {
+  try {
+    const [rows] = await db.query('SELECT 1');
+    res.json({
+      status: "OK",
+      database: "HEALTHY",
+      message: "Tata Motors CRM API is running",
+      time: new Date()
+    });
+  } catch (error) {
+    res.status(503).json({
+      status: "ERROR",
+      database: "UNHEALTHY",
+      error: error.message
+    });
+  }
 });
 
 /* ---------------- ERROR HANDLER ---------------- */
-
-app.use((err, req, res, next) => {
-
-  console.error(err);
-
-  res.status(err.status || 500).json({
-    success: false,
-    message: err.message || "Internal Server Error"
-  });
-
-});
+// IMPORTANT: Error middleware should be last
+app.use(errorMiddleware);
 
 /* ---------------- START SERVER ---------------- */
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Server running in ${process.env.NODE_ENV || 'production'} mode on port ${PORT}`);
+});
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+// Handle unhandled promise rejections
+process.on('unhandledRejection', (err, promise) => {
+  console.log(`Error: ${err.message}`);
+  // Close server & exit process
+  // server.close(() => process.exit(1));
 });
 
 module.exports = app;

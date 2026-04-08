@@ -1,14 +1,12 @@
 {
-  "rewrite": [
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://tatacrm-production.up.railway.app/api/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
     }
   ]
 }

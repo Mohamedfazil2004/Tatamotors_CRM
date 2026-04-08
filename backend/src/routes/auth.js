@@ -1,13 +1,10 @@
 const express = require('express');
 const router = express.Router();
-
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-
-const db = require('../config/database');
+const db = require('../database');
 
 router.post('/login', async (req, res) => {
-
   try {
 
     const { email, password } = req.body;
@@ -18,9 +15,7 @@ router.post('/login', async (req, res) => {
     );
 
     if (users.length === 0) {
-      return res.status(401).json({
-        message: "Invalid credentials"
-      });
+      return res.status(401).json({ message: "Invalid credentials" });
     }
 
     const user = users[0];
@@ -28,15 +23,13 @@ router.post('/login', async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
-      return res.status(401).json({
-        message: "Invalid credentials"
-      });
+      return res.status(401).json({ message: "Invalid credentials" });
     }
 
     const token = jwt.sign(
       { id: user.id, role: user.role },
-      process.env.JWT_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES_IN || "1d" }
+      process.env.JWT_SECRET || "secret123",
+      { expiresIn: "7d" }
     );
 
     res.json({
@@ -52,14 +45,14 @@ router.post('/login', async (req, res) => {
 
   } catch (error) {
 
-    console.error("Login Error:", error);
+    console.error("LOGIN ERROR:", error);
 
     res.status(500).json({
-      message: "Server Error"
+      message: "Server Error",
+      error: error.message
     });
 
   }
-
 });
 
 module.exports = router;

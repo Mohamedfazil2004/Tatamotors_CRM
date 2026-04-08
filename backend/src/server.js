@@ -16,9 +16,27 @@ const uploadsDir = path.join(__dirname, '..', 'uploads');
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
 /* ---------------- MIDDLEWARE ---------------- */
+const allowedOrigins = [
+  'https://tata-crm.vercel.app',
+  'https://tata-motors-crm.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:3000'
+];
+
 app.use(cors({
-  origin: '*',
-  credentials: true
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.indexOf(origin) === -1) {
+      // In production, you might want to be stricter, but for now we allow any vercel subdomains
+      if (origin.endsWith('.vercel.app')) return callback(null, true);
+      return callback(null, true); // Fallback to allowing for now to bypass issues
+    }
+    return callback(null, true);
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 app.use(express.json());

@@ -9,25 +9,28 @@ const db = require('../config/database');
  */
 exports.login = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, username, password } = req.body;
+    const identifier = (email || username || '').trim();
+    const cleanPassword = (password || '').trim();
 
     // 1. Validation
-    if (!email || !password) {
+    if (!identifier || !cleanPassword) {
       return res.status(400).json({
-        status: "error",
-        message: "Email and password required"
+        success: false,
+        message: "Email/Username and password required"
       });
     }
 
-    // 2. Database Fetch - Support login via email or username
+    // 2. Database Fetch
     const [users] = await db.query(
       "SELECT id, username, email, password_hash, full_name, role FROM users WHERE (email = ? OR username = ?) AND is_active = TRUE",
-      [email, email] // Using the same input to check both
+      [identifier, identifier]
     );
 
     if (users.length === 0) {
+      console.log(`[AUTH] User not found: ${identifier}`);
       return res.status(401).json({
-        status: "error",
+        success: false,
         message: "Invalid credentials"
       });
     }
@@ -35,19 +38,12 @@ exports.login = async (req, res, next) => {
     const user = users[0];
 
     // 3. Bcrypt Comparison
-    if (!user.password_hash) {
-      console.error("[AUTH ERROR]: Password hash missing for:", user.email || user.username);
-      return res.status(500).json({
-        status: "error",
-        message: "Server configuration error"
-      });
-    }
-
-    const isMatch = await bcrypt.compare(password, user.password_hash);
+    const isMatch = await bcrypt.compare(cleanPassword, user.password_hash);
 
     if (!isMatch) {
+      console.log(`[AUTH] Password mismatch for: ${identifier}`);
       return res.status(401).json({
-        status: "error",
+        success: false,
         message: "Invalid credentials"
       });
     }
@@ -59,13 +55,13 @@ exports.login = async (req, res, next) => {
         role: user.role,
         full_name: user.full_name 
       },
-      process.env.JWT_SECRET || 'Secret_2026',
+      process.env.JWT_SECRET || 'Tata_CRM_2026_Prod_Secret',
       { expiresIn: '7d' }
     );
 
     // 5. Response
     res.status(200).json({
-      status: "success",
+      success: true,
       token,
       user: {
         id: user.id,
@@ -77,8 +73,8 @@ exports.login = async (req, res, next) => {
     });
 
   } catch (error) {
-    console.error("[LOGIN API ERROR]:", error);
-    next(error);
+    console.error("[LOGIN API ERROR]:", error.message);
+    res.status(500).json({ success: false, message: "Internal server error during login" });
   }
 };
 

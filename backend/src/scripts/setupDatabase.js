@@ -27,7 +27,7 @@ async function setupDatabase() {
       email VARCHAR(150) NOT NULL UNIQUE,
       password_hash VARCHAR(255) NOT NULL,
       full_name VARCHAR(200) NOT NULL,
-      role ENUM('admin', 'campaign_team', 'dealer') NOT NULL DEFAULT 'dealer',
+      role ENUM('admin', 'campaign_team', 'dealer', 'dse') NOT NULL DEFAULT 'dealer',
       dealer_id INT NULL,
       is_active BOOLEAN DEFAULT TRUE,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

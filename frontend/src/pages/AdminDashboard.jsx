@@ -6,7 +6,7 @@ import {
   ResponsiveContainer, CartesianGrid, Legend
 } from 'recharts';
 import { Users, Phone, CheckCircle, Clock, TrendingUp, Activity, Building2, Calendar, MessageSquare, AlertCircle, X, Download, ChevronRight } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 
 const COLORS = ['#003A8F', '#12B76A', '#F79009', '#F04438', '#7C3AED', '#FFBB28', '#FF8042', '#0088FE', '#00C49F'];

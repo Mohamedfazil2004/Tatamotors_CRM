@@ -5,7 +5,7 @@ import {
   Phone, User, MessageSquare, Clock,
   AlertCircle, TrendingUp, MoreVertical, X, MapPin, Truck, CheckCircle, Image, Activity
 } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 
 // REUSABLE COMPONENTS

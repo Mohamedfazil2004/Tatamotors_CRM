@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import api from '../api/client';
+import authService from '../services/authService';
 
 const AuthContext = createContext(null);
 
@@ -8,30 +8,21 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const token = localStorage.getItem('crm_token');
-    const storedUser = localStorage.getItem('crm_user');
-    if (token && storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch {
-        localStorage.removeItem('crm_user');
-      }
+    const storedUser = authService.getCurrentUser();
+    if (storedUser) {
+      setUser(storedUser);
     }
     setLoading(false);
   }, []);
 
-  const login = async (username, password) => {
-    const res = await api.post('/auth/login', { username, password });
-    const { token, user: userData } = res.data;
-    localStorage.setItem('crm_token', token);
-    localStorage.setItem('crm_user', JSON.stringify(userData));
-    setUser(userData);
-    return userData;
+  const login = async (email, password) => {
+    const data = await authService.login(email, password);
+    setUser(data.user);
+    return data.user;
   };
 
   const logout = () => {
-    localStorage.removeItem('crm_token');
-    localStorage.removeItem('crm_user');
+    authService.logout();
     setUser(null);
   };
 

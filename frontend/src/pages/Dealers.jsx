@@ -6,7 +6,7 @@ import {
   Calendar, TrendingUp, ChevronRight,
   Plus, Phone, Mail, Lock, UserPlus, User
 } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 
 function KPIStatCard({ label, value, icon: Icon, color, isCritical }) {

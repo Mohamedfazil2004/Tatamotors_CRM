@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { TrendingUp, AlertCircle, Calendar, DollarSign, Users, Award, Plus, X } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 

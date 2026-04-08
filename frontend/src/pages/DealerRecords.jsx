@@ -5,7 +5,7 @@ import {
   CheckCircle, Clock, AlertCircle, Phone, 
   ChevronRight, Mail, Lock, User, X, Briefcase, Activity, FileSpreadsheet
 } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 
 function StatCard({ label, value, icon: Icon, color, sub }) {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, Edit2, X, Phone, Calendar, Clock, CheckCircle, Eye, User, MapPin, Truck, Filter, ChevronDown, MessageSquare, Image, Upload, TrendingUp, RotateCcw } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 

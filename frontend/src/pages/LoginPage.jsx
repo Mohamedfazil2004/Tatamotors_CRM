@@ -7,7 +7,7 @@ import { Lock, User, Eye, EyeOff } from 'lucide-react';
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ username: '', password: '' });
+  const [form, setForm] = useState({ email: '', password: '' });
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const passRef = useRef(null);
@@ -21,13 +21,13 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.username || !form.password) {
-      toast.error('Please enter username and password');
+    if (!form.email || !form.password) {
+      toast.error('Please enter email and password');
       return;
     }
     setLoading(true);
     try {
-      const user = await login(form.username, form.password);
+      const user = await login(form.email, form.password);
       toast.success(`Welcome, ${user.full_name}!`);
       if (user.role === 'dealer' || user.role === 'dse') {
         navigate('/dealer-dashboard');
@@ -63,15 +63,15 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label className="form-label">Username</label>
+            <label className="form-label">Email Address</label>
             <div className="search-bar" style={{ padding: '10px 14px' }}>
               <User size={16} className="search-icon" style={{ color: 'var(--tata-blue)' }} />
               <input
-                type="text"
+                type="email"
                 autoFocus
-                placeholder="Enter your username"
-                value={form.username}
-                onChange={e => setForm(f => ({ ...f, username: e.target.value }))}
+                placeholder="Enter your email"
+                value={form.email}
+                onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                 onKeyDown={handleUserEnter}
                 autoComplete="off"
               />

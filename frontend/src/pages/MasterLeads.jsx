@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Search, Filter, Edit2, ChevronLeft, ChevronRight, X, Building2, AlertCircle, Calendar, MapPin, Truck, Phone } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 

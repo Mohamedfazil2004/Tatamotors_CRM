@@ -4,7 +4,7 @@ import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer
 } from 'recharts';
 import { Phone, CheckCircle, TrendingUp, Users, Calendar, ArrowRight, Clock } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 

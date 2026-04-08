@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { User, Lock, Bell, Shield, LogOut, Save } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 
 export default function Settings() {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Upload, FileSpreadsheet, CheckCircle, XCircle, AlertCircle, Clock, RefreshCw, X, FileText } from 'lucide-react';
-import api from '../api/client';
+import api from '../services/apiClient';
 import toast from 'react-hot-toast';
 
 export default function UploadLeads() {

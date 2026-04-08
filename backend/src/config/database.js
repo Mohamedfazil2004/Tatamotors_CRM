@@ -14,8 +14,10 @@ const pool = mysql.createPool({
 
 });
 
-// test database connection
+/* TEST DATABASE CONNECTION */
+
 (async () => {
+
   try {
 
     const connection = await pool.getConnection();
@@ -27,6 +29,7 @@ const pool = mysql.createPool({
     console.error("❌ MySQL Connection Failed:", error.message);
 
   }
+
 })();
 
 module.exports = pool;

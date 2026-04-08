@@ -63,13 +63,13 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label className="form-label">Email Address</label>
+            <label className="form-label">Email or Username</label>
             <div className="search-bar" style={{ padding: '10px 14px' }}>
               <User size={16} className="search-icon" style={{ color: 'var(--tata-blue)' }} />
               <input
-                type="email"
+                type="text"
                 autoFocus
-                placeholder="Enter your email"
+                placeholder="Enter email or username"
                 value={form.email}
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                 onKeyDown={handleUserEnter}

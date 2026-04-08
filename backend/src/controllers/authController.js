@@ -19,10 +19,10 @@ exports.login = async (req, res, next) => {
       });
     }
 
-    // 2. Database Fetch - Ensure we select 'password_hash' and correctly handle role
+    // 2. Database Fetch - Support login via email or username
     const [users] = await db.query(
-      "SELECT id, email, password_hash, full_name, role FROM users WHERE email = ? AND is_active = TRUE",
-      [email]
+      "SELECT id, username, email, password_hash, full_name, role FROM users WHERE (email = ? OR username = ?) AND is_active = TRUE",
+      [email, email] // Using the same input to check both
     );
 
     if (users.length === 0) {
@@ -34,12 +34,12 @@ exports.login = async (req, res, next) => {
 
     const user = users[0];
 
-    // 3. Bcrypt Comparison - Correctly using 'password_hash' column
+    // 3. Bcrypt Comparison
     if (!user.password_hash) {
-      console.error("[AUTH ERROR]: Password hash missing in database for user:", email);
+      console.error("[AUTH ERROR]: Password hash missing for:", user.email || user.username);
       return res.status(500).json({
         status: "error",
-        message: "Server configuration error: password storage issue"
+        message: "Server configuration error"
       });
     }
 
@@ -59,17 +59,19 @@ exports.login = async (req, res, next) => {
         role: user.role,
         full_name: user.full_name 
       },
-      process.env.JWT_SECRET || 'TataMotorsCRM_SuperSecret_Key_2026',
-      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+      process.env.JWT_SECRET || 'Secret_2026',
+      { expiresIn: '7d' }
     );
 
-    // 5. Response - Format requested by user
+    // 5. Response
     res.status(200).json({
       status: "success",
       token,
       user: {
         id: user.id,
         email: user.email,
+        username: user.username,
+        full_name: user.full_name,
         role: user.role
       }
     });

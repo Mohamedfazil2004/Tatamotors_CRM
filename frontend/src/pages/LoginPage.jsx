@@ -35,7 +35,17 @@ export default function LoginPage() {
         navigate('/dashboard');
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Login failed. Check credentials.');
+      console.error('Login error detail:', err);
+      if (err.response) {
+        // Server responded with an error (401, 500, etc)
+        toast.error(err.response.data?.message || 'Invalid credentials');
+      } else if (err.request) {
+        // Server didn't respond at all (Network error, CORS, Timeout)
+        toast.error('Network Error: Backend is not responding. Please check your internet or try again in a moment.');
+      } else {
+        // Error creating the request
+        toast.error(`System Error: ${err.message}`);
+      }
     } finally {
       setLoading(false);
     }
@@ -74,6 +84,8 @@ export default function LoginPage() {
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                 onKeyDown={handleUserEnter}
                 autoComplete="off"
+                autoCapitalize="none"
+                spellCheck="false"
               />
             </div>
           </div>
@@ -89,6 +101,7 @@ export default function LoginPage() {
                 ref={passRef}
                 onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
                 autoComplete="off"
+                autoCapitalize="none"
               />
               <button type="button" onClick={() => setShowPass(p => !p)}
                 style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--grey-400)', padding: 0 }}>

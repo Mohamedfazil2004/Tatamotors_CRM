@@ -21,14 +21,18 @@ exports.login = async (req, res, next) => {
       });
     }
 
-    // 2. Database Fetch
+    // 2. Database Fetch - Flexible search (Username, Email, or Full Name)
     const [users] = await db.query(
-      "SELECT id, username, email, password_hash, full_name, role, dealer_id FROM users WHERE (email = ? OR username = ?) AND is_active = TRUE",
-      [identifier, identifier]
+      `SELECT id, username, email, password_hash, full_name, role, dealer_id, is_active 
+       FROM users 
+       WHERE LOWER(TRIM(email)) = LOWER(?) 
+          OR LOWER(TRIM(username)) = LOWER(?) 
+          OR LOWER(TRIM(full_name)) = LOWER(?)`,
+      [identifier, identifier, identifier]
     );
 
     if (users.length === 0) {
-      console.log(`[AUTH] User not found: ${identifier}`);
+      console.log(`[AUTH] Login failed: User not found -> "${identifier}"`);
       return res.status(401).json({
         success: false,
         message: "Invalid credentials"
@@ -37,11 +41,20 @@ exports.login = async (req, res, next) => {
 
     const user = users[0];
 
+    // Check if account is active
+    if (!user.is_active) {
+      console.log(`[AUTH] Login failed: Account is inactive -> "${identifier}"`);
+      return res.status(401).json({
+        success: false,
+        message: "Account is inactive. Please contact administrator."
+      });
+    }
+
     // 3. Bcrypt Comparison
     const isMatch = await bcrypt.compare(cleanPassword, user.password_hash);
 
     if (!isMatch) {
-      console.log(`[AUTH] Password mismatch for: ${identifier}`);
+      console.log(`[AUTH] Login failed: Password mismatch for user -> "${identifier}"`);
       return res.status(401).json({
         success: false,
         message: "Invalid credentials"

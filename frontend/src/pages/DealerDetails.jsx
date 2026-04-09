@@ -205,26 +205,32 @@ export default function DealerDetails() {
             <p>No leads match your criteria for this dealer.</p>
           </div>
         ) : (
-          <table className="data-table" style={{ width: '100%' }}>
+          <table className="data-table" style={{ width: '100%', tableLayout: 'fixed' }}>
             <thead>
               <tr style={{ background: 'var(--grey-50)' }}>
-                <th style={{ paddingLeft: 20, whiteSpace: 'nowrap' }}>Assigned Date</th>
-                <th>Customer Name</th>
-                <th>Contact info</th>
-                <th>Current Status</th>
-                <th style={{ whiteSpace: 'nowrap' }}>TLC Follow up</th>
-                <th style={{ whiteSpace: 'nowrap' }}>Last Update</th>
-                <th>Telecaller Remark</th>
-                <th style={{ paddingRight: 20, whiteSpace: 'nowrap' }}>DSE Remark</th>
+                <th style={{ paddingLeft: 20, width: '11%' }}>Assigned</th>
+                <th style={{ width: '16%' }}>Customer Name</th>
+                <th style={{ width: '15%' }}>Contact Info</th>
+                <th style={{ width: '11%' }}>Status</th>
+                <th style={{ width: '11%' }}>Follow Up</th>
+                <th style={{ width: '11%' }}>Updated</th>
+                <th style={{ width: '15%' }}>TLC Remark</th>
+                <th style={{ paddingRight: 20, width: '10%' }}>DSE</th>
               </tr>
             </thead>
             <tbody>
               {leads.map(l => (
                 <tr key={l.id}>
-                  <td style={{ paddingLeft: 20, fontWeight: 700, color: 'var(--grey-600)', fontSize: '0.85rem', whiteSpace: 'nowrap' }}>{formatDate(l.lead_date)}</td>
-                  <td style={{ fontWeight: 800, color: 'var(--tata-blue)', fontSize: '0.9rem' }}>{l.full_name}</td>
+                  <td style={{ paddingLeft: 20, fontWeight: 700, color: 'var(--grey-600)', fontSize: '0.85rem' }}>
+                    {formatDate(l.lead_date)}
+                  </td>
                   <td>
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <div style={{ fontWeight: 800, color: 'var(--tata-blue)', fontSize: '0.9rem', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }} title={l.full_name}>
+                      {l.full_name}
+                    </div>
+                  </td>
+                  <td>
+                    <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
                       <a href={`tel:${l.phone_number}`} style={{ fontWeight: 600, color: 'var(--green-500)', fontSize: '0.85rem' }}>{l.phone_number}</a>
                       <span style={{ fontSize: '0.72rem', color: 'var(--grey-400)', display: 'flex', alignItems: 'center', gap: 4 }}>
                         <MapPin size={10} /> {l.location}
@@ -239,14 +245,16 @@ export default function DealerDetails() {
                   <td>
                     {l.follow_up_date ? (
                       <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: '0.8rem', color: 'var(--grey-700)', fontWeight: 600 }}>
-                        <Clock size={12} color="var(--orange-500)" />
-                        {formatDate(l.follow_up_date)}
+                        <Clock size={12} color="var(--orange-500)" style={{ flexShrink: 0 }} />
+                        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{formatDate(l.follow_up_date)}</span>
                       </div>
                     ) : <span style={{ color: 'var(--grey-300)' }}>—</span>}
                   </td>
-                  <td style={{ fontSize: '0.8rem', color: 'var(--grey-500)', whiteSpace: 'nowrap' }}>{formatDate(l.updated_at)}</td>
-                  <td style={{ maxWidth: 220 }}>
-                     <div style={{ fontSize: '0.8rem', color: 'var(--grey-700)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', whiteSpace: 'normal' }} title={l.telecaller_remark}>
+                  <td style={{ fontSize: '0.8rem', color: 'var(--grey-500)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {formatDate(l.updated_at)}
+                  </td>
+                  <td>
+                     <div style={{ fontSize: '0.8rem', color: 'var(--grey-700)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }} title={l.telecaller_remark}>
                         {l.telecaller_remark || '—'}
                      </div>
                   </td>

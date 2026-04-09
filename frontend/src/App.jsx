@@ -26,6 +26,14 @@ function ProtectedRoute({ children, allowedRoles }) {
 
 function AppRoutes() {
   const { user, loading } = useAuth();
+  const [isStandalone, setIsStandalone] = useState(false);
+
+  useEffect(() => {
+    const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
+                  window.matchMedia('(display-mode: minimal-ui)').matches || 
+                  window.navigator.standalone;
+    setIsStandalone(isPWA);
+  }, []);
 
   if (loading) return <div className="loading-overlay"><div className="spinner" /><span className="loading-text">Initializing Tata Motors CRM...</span></div>;
 
@@ -40,6 +48,32 @@ function AppRoutes() {
 
   // Redirect root based on role
   const defaultRoute = (user.role === 'dealer' || user.role === 'dse') ? '/dealer-dashboard' : '/dashboard';
+
+  // PWA GUARD: Only DSE can use the standalone app
+  if (isStandalone && user.role !== 'dse') {
+    return (
+      <div className="login-page" style={{ padding: 24, textAlign: 'center' }}>
+        <div className="login-card" style={{ maxWidth: 400 }}>
+          <div style={{ marginBottom: 20 }}>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Tata_logo.svg" alt="Tata" style={{ height: 40, marginBottom: 12 }} />
+            <h3 style={{ color: 'var(--red-600)', marginBottom: 8 }}>Access Restricted</h3>
+            <p style={{ fontSize: '0.88rem', color: 'var(--grey-600)', lineHeight: 1.6 }}>
+              The <strong>DSE Mobile App</strong> is exclusively for Sales Executives. 
+              Admins and Dealers must use the desktop browser to access the full CRM Portal.
+            </p>
+          </div>
+          <div style={{ background: 'var(--grey-50)', padding: 16, borderRadius: 12, marginBottom: 20 }}>
+            <p style={{ fontSize: '0.78rem', margin: 0, fontWeight: 600, color: 'var(--grey-500)' }}>
+              Please close this app and open <strong>tata-crm-eight.vercel.app</strong> in Chrome or Safari.
+            </p>
+          </div>
+          <button onClick={() => window.location.href = window.location.origin} className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
+            Go to Browser Version
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <Routes>

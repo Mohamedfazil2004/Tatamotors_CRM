@@ -15,8 +15,8 @@
       "purpose": "any maskable"
     }
   ],
-  "start_url": "/dse-app",
-  "display": "standalone",
+  "start_url": "/",
+  "display": "minimal-ui",
   "theme_color": "#003A8F",
   "background_color": "#ffffff",
   "orientation": "portrait"

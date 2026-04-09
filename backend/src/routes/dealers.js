@@ -55,7 +55,8 @@ router.get('/my/dses-stats', authenticate, async (req, res) => {
     const dealerId = req.user.dealer_id;
     if (!dealerId) return res.status(403).json({ success: false, message: 'Only dealers can access this' });
 
-    const [dses] = await db.query(`
+    // 1. Fetch real DSE user accounts registered to this dealer.
+    const [realDses] = await db.query(`
       SELECT 
         u.id, u.full_name, u.username, u.email,
         COUNT(l.id) as total_assigned,
@@ -68,7 +69,39 @@ router.get('/my/dses-stats', authenticate, async (req, res) => {
       GROUP BY u.id
     `, [dealerId]);
 
-    res.json({ success: true, data: dses });
+    // 2. Fetch virtual DSE stats from the leads table (names typed in but perhaps no user account yet).
+    const [virtualDses] = await db.query(`
+      SELECT 
+        l.assigned_to_dse as full_name,
+        COUNT(l.id) as total_assigned,
+        COUNT(CASE WHEN l.status != 'Completed' THEN 1 END) as total_pending,
+        COUNT(CASE WHEN l.status = 'Completed' THEN 1 END) as total_completed,
+        COUNT(CASE WHEN l.follow_up_date IS NOT NULL AND l.status != 'Completed' THEN 1 END) as total_follow_up
+      FROM leads l
+      WHERE l.dealer_id = ? AND l.assigned_to_dse IS NOT NULL AND l.assigned_to_dse != ''
+      GROUP BY l.assigned_to_dse
+    `, [dealerId]);
+
+    // 3. Merge them. Real accounts take precedence, virtual ones are appended as "Unregistered".
+    const dseMap = {};
+    realDses.forEach(d => { dseMap[d.full_name] = d; });
+
+    virtualDses.forEach(vd => {
+      if (!dseMap[vd.full_name]) {
+        dseMap[vd.full_name] = {
+          id: 'virtual_' + vd.full_name,
+          full_name: vd.full_name,
+          username: 'Unregistered',
+          email: 'No Account Created',
+          total_assigned: vd.total_assigned,
+          total_pending: vd.total_pending,
+          total_completed: vd.total_completed,
+          total_follow_up: vd.total_follow_up
+        };
+      }
+    });
+
+    res.json({ success: true, data: Object.values(dseMap) });
   } catch (err) {
     console.error('DSE stats error:', err);
     res.status(500).json({ success: false, message: 'Server error' });

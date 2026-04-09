@@ -10,11 +10,9 @@
  *
  * -----------------------------------------------------------------------
  */
-const RAILWAY_URL = "https://tatacrm-production.up.railway.app/api";
-
-// Fallback to Railway in production to prevent breaking existing Vercel deployments
-// In local dev (import.meta.env.DEV), default to '/api' to use the vite proxy
-const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : RAILWAY_URL);
+// In production, we use a relative path (/api) which is proxied by vercel.json 
+// to the actual backend. This solves CORS and connectivity issues permanently.
+const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3000/api' : '/api');
 
 // Create a safe URL for resolving static assets (images, uploads)
 export const ASSET_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, '');

@@ -18,7 +18,7 @@ const dbConfig = {
   password: process.env.DB_PASSWORD || process.env.MYSQL_PASSWORD || process.env.MYSQLPASSWORD || '',
   database: process.env.DB_NAME     || process.env.MYSQL_DATABASE || process.env.MYSQLDATABASE || 'tatamotors_crm',
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: 50, // Increased for multi-user support
   queueLimit: 0,
   enableKeepAlive: true,
   keepAliveInitialDelay: 0,

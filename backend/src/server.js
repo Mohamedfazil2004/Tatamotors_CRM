@@ -53,12 +53,15 @@ app.use(cors({
   origin: (origin, callback) => {
     // Allow server-to-server / curl / mobile requests with no Origin header
     if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) return callback(null, true);
-    // Allow any other vercel subdomains as a fallback
-    if (origin.endsWith('.vercel.app')) return callback(null, true);
-    // In development mode, allow everything
-    if (process.env.NODE_ENV !== 'production') return callback(null, true);
-    // In production, reject unknown origins
+    
+    const isAllowed = allowedOrigins.includes(origin) || 
+                     origin.endsWith('.vercel.app') || 
+                     process.env.NODE_ENV !== 'production';
+
+    if (isAllowed) {
+      return callback(null, true);
+    }
+    
     return callback(new Error(`CORS policy: origin '${origin}' is not allowed`), false);
   },
   credentials: true,

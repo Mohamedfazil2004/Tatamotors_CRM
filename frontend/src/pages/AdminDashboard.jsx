@@ -166,33 +166,36 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* Telecaller Remark — Standardized side-by-side Layout (also c        {/* Telecaller Remark — High-Density Two-Column Layout */}
-        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 320, display: 'flex', flexDirection: 'column' }}>
+        {/* Telecaller Remark — Standardized side-by-side Layout (also c        {/* Telecaller Remark — Forced Side-by-Side Split View */}
+        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 340, display: 'flex', flexDirection: 'column' }}>
           <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
             <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <MessageSquare size={16} color="var(--tata-blue)" /> Telecaller Remark
             </div>
           </div>
-          <div className="card-body" style={{ display: 'grid', gridTemplateColumns: '180px 1fr', gap: 20, padding: '10px 24px', alignItems: 'center', height: '100%' }}>
-            {/* LEFT SIDE: DONUT CHART (Compact) */}
-            <div style={{ position: 'relative', height: 160 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie data={data?.remark_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={3} stroke="none">
-                    {(data?.remark_distribution || []).map((entry, i) => (
-                      <Cell key={i} fill={COLORS[i % COLORS.length]} />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
+          <div className="card-body" style={{ display: 'flex', gap: 20, padding: '20px 24px', alignItems: 'center', flex: 1, overflow: 'hidden' }}>
+            {/* LEFT SIDE: DONUT CHART (50%) */}
+            <div style={{ flex: '0 0 45%', position: 'relative', height: 180, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: '100%', height: '100%' }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie data={data?.remark_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={3} stroke="none">
+                      {(data?.remark_distribution || []).map((entry, i) => (
+                        <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
               <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.5rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase' }}>Remark</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.remark_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
+                <div style={{ fontSize: '0.5rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase' }}>Total</div>
+                <div style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.remark_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
               </div>
             </div>
-            {/* RIGHT SIDE: REMARK LIST — Two Columns Grid */}
-            <div style={{ height: '100%', display: 'flex', alignItems: 'center' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 12px', width: '100%' }}>
+
+            {/* RIGHT SIDE: REMARK LIST — High density List (55%) */}
+            <div style={{ flex: '0 0 55%', overflowY: 'auto', maxHeight: '100%', paddingRight: 4 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {(data?.remark_distribution || []).map((item, i) => {
                   const total = (data?.remark_distribution || []).reduce((a, b) => a + b.count, 0);
                   const percent = total > 0 ? Math.round((item.count / total) * 100) : 0;
@@ -202,11 +205,11 @@ export default function AdminDashboard() {
                       padding: '8px 12px', background: 'var(--grey-50)', borderRadius: 8, 
                       border: '1px solid var(--grey-100)', minWidth: 0 
                     }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, flex: 1 }}>
-                        <div style={{ width: 6, height: 6, borderRadius: '50%', background: COLORS[i % COLORS.length], flexShrink: 0 }} />
-                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--grey-700)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }} title={item.status}>{item.status}</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}>
+                        <div style={{ width: 8, height: 8, borderRadius: '50%', background: COLORS[i % COLORS.length], flexShrink: 0 }} />
+                        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--grey-700)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }} title={item.status}>{item.status}</span>
                       </div>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--tata-blue)', marginLeft: 6 }}>{percent}%</span>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--tata-blue)', marginLeft: 10 }}>{percent}%</span>
                     </div>
                   );
                 })}

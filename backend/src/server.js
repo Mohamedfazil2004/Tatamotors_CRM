@@ -34,6 +34,7 @@ if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 const buildAllowedOrigins = () => {
   const base = [
     'https://tata-crm.vercel.app',
+    'https://tata-crm-eight.vercel.app',
     'https://tata-motors-crm.vercel.app',
     'http://localhost:5173',
     'http://localhost:3000',
@@ -63,24 +64,24 @@ app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 app.use('/uploads', express.static(uploadsDir));
 
 /* ---------------- ROUTES ---------------- */
-const authRoutes     = require('./routes/auth');
-const leadRoutes     = require('./routes/leads');
+const authRoutes = require('./routes/auth');
+const leadRoutes = require('./routes/leads');
 const dashboardRoutes = require('./routes/dashboard');
-const dealerRoutes   = require('./routes/dealers');
-const reportRoutes   = require('./routes/reports');
+const dealerRoutes = require('./routes/dealers');
+const reportRoutes = require('./routes/reports');
 const campaignRoutes = require('./routes/campaign');
-const uploadRoutes   = require('./routes/upload');
-const adminRoutes    = require('./routes/admin');
+const uploadRoutes = require('./routes/upload');
+const adminRoutes = require('./routes/admin');
 
-app.use('/api/auth',      authRoutes);
-app.use('/api/leads',     leadRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/leads', leadRoutes);
 app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/dealers',   dealerRoutes);
-app.use('/api/reports',   reportRoutes);
+app.use('/api/dealers', dealerRoutes);
+app.use('/api/reports', reportRoutes);
 app.use('/api/campaigns', campaignRoutes);
-app.use('/api/campaign',  campaignRoutes); // Frontend compatibility
-app.use('/api/upload',    uploadRoutes);
-app.use('/api/admin',     adminRoutes);
+app.use('/api/campaign', campaignRoutes); // Frontend compatibility
+app.use('/api/upload', uploadRoutes);
+app.use('/api/admin', adminRoutes);
 
 /* ---------------- HEALTH CHECK ---------------- */
 app.get('/api/health', async (req, res) => {

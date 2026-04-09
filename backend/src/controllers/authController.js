@@ -23,7 +23,7 @@ exports.login = async (req, res, next) => {
 
     // 2. Database Fetch
     const [users] = await db.query(
-      "SELECT id, username, email, password_hash, full_name, role FROM users WHERE (email = ? OR username = ?) AND is_active = TRUE",
+      "SELECT id, username, email, password_hash, full_name, role, dealer_id FROM users WHERE (email = ? OR username = ?) AND is_active = TRUE",
       [identifier, identifier]
     );
 
@@ -53,7 +53,8 @@ exports.login = async (req, res, next) => {
       { 
         id: user.id, 
         role: user.role,
-        full_name: user.full_name 
+        full_name: user.full_name,
+        dealer_id: user.dealer_id
       },
       process.env.JWT_SECRET || 'Tata_CRM_2026_Prod_Secret',
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
@@ -68,7 +69,8 @@ exports.login = async (req, res, next) => {
         email: user.email,
         username: user.username,
         full_name: user.full_name,
-        role: user.role
+        role: user.role,
+        dealer_id: user.dealer_id
       }
     });
 

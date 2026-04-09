@@ -40,6 +40,14 @@ export default function AdminDashboard() {
       .finally(() => setLoading(false));
   }, [dateFrom, dateTo]);
 
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   useEffect(() => { fetchData(); }, [fetchData]);
 
   const handleExport = async () => {
@@ -222,14 +230,14 @@ export default function AdminDashboard() {
         <div className="card col-12">
           <div className="card-header"><div className="card-title"><Building2 size={16} /> Telecaller Performance by Dealer</div></div>
           <div className="card-body" style={{ padding: '24px 10px' }}>
-            <ResponsiveContainer width="100%" height={window.innerWidth < 768 ? 450 : 320}>
+            <ResponsiveContainer width="100%" height={isMobile ? 450 : 320}>
               <BarChart 
-                layout={window.innerWidth < 768 ? "vertical" : "horizontal"}
+                layout={isMobile ? "vertical" : "horizontal"}
                 data={chartData.slice(0, 10)} 
-                margin={{ top: 20, right: 30, left: window.innerWidth < 768 ? 40 : 10, bottom: window.innerWidth < 768 ? 20 : 60 }}
+                margin={{ top: 20, right: 30, left: isMobile ? 40 : 10, bottom: isMobile ? 20 : 60 }}
               >
-                <CartesianGrid strokeDasharray="3 3" vertical={window.innerWidth < 768} horizontal={window.innerWidth >= 768} stroke="var(--grey-50)" />
-                {window.innerWidth < 768 ? (
+                <CartesianGrid strokeDasharray="3 3" vertical={isMobile} horizontal={!isMobile} stroke="var(--grey-50)" />
+                {isMobile ? (
                   <>
                     <XAxis type="number" tick={{ fontSize: 10 }} />
                     <YAxis dataKey="dealer_name" type="category" tick={{ fontSize: 9, fontWeight: 700 }} width={80} />
@@ -242,8 +250,8 @@ export default function AdminDashboard() {
                 )}
                 <Tooltip />
                 <Legend verticalAlign="top" height={40} wrapperStyle={{ fontSize: '0.85rem', fontWeight: 600 }} />
-                <Bar dataKey="total_leads" name="Total Leads" fill="#003A8F" radius={window.innerWidth < 768 ? [0, 4, 4, 0] : [4, 4, 0, 0]} barSize={window.innerWidth < 768 ? 16 : 32} />
-                <Bar dataKey="completed" name="Completed" fill="#12B76A" radius={window.innerWidth < 768 ? [0, 4, 4, 0] : [4, 4, 0, 0]} barSize={window.innerWidth < 768 ? 16 : 32} />
+                <Bar dataKey="total_leads" name="Total Leads" fill="#003A8F" radius={isMobile ? [0, 4, 4, 0] : [4, 4, 0, 0]} barSize={isMobile ? 16 : 32} />
+                <Bar dataKey="completed" name="Completed" fill="#12B76A" radius={isMobile ? [0, 4, 4, 0] : [4, 4, 0, 0]} barSize={isMobile ? 16 : 32} />
               </BarChart>
             </ResponsiveContainer>
           </div>

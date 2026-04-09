@@ -88,6 +88,7 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/dealers',   dealerRoutes);
 app.use('/api/reports',   reportRoutes);
 app.use('/api/campaigns', campaignRoutes);
+app.use('/api/campaign',  campaignRoutes); // Frontend compatibility
 app.use('/api/upload',    uploadRoutes);
 app.use('/api/admin',     adminRoutes);
 

@@ -1772,3 +1772,21 @@ html, body {
   .mobile-hide { display: none !important; }
   .desktop-hide { display: block !important; }
 }
+
+
+/* KPI Card Mobile Improvements */
+@media (max-width: 768px) {
+  .stats-grid.mobile-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+  
+  .stats-grid.mobile-stack .stat-card {
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+  }
+}

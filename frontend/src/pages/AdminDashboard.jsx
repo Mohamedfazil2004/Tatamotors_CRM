@@ -129,16 +129,15 @@ export default function AdminDashboard() {
 
       <div className="dashboard-grid">
         {/* Status Overview — Refined side-by-side Design (Modified to col-6) */}
-        {/* ── LEFT COLUMN: STATUS OVERVIEW ── */}
-        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 20, height: 350, display: 'flex', flexDirection: 'column' }}>
-          <div className="card-header" style={{ padding: '12px 20px', borderBottom: '1px solid var(--grey-50)' }}>
-            <div className="card-title" style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
+        {/* Status Overview — Centered balanced layout */}
+        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 320, display: 'flex', flexDirection: 'column' }}>
+          <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
+            <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <Activity size={16} color="var(--tata-blue)" /> Status Overview
             </div>
           </div>
-          <div className="card-body" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '15px 20px', position: 'relative' }}>
-            {/* Centered Chart (Reduced Size) */}
-            <div style={{ position: 'relative', width: '100%', height: 160, marginBottom: 15 }}>
+          <div className="card-body" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', padding: '10px 24px' }}>
+            <div style={{ position: 'relative', width: '100%', maxWidth: 260, height: 200 }}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={data?.status_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={4} stroke="none">
@@ -150,75 +149,68 @@ export default function AdminDashboard() {
                 </PieChart>
               </ResponsiveContainer>
               <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.5rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>TOTAL LEADS</div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.status_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
+                <div style={{ fontSize: '0.55rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>Total Leads</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.status_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
               </div>
             </div>
-            
-            {/* Legend BELOW the chart in a cleaner, tighter grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, width: '100%', paddingTop: 15, borderTop: '1px solid var(--grey-50)' }}>
+            {/* Status Legend - Balanced side list if needed, or centered bottom */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 140, marginLeft: 20 }}>
                {(data?.status_distribution || []).map((item, i) => (
-                 <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <div style={{ width: 6, height: 6, borderRadius: '50%', background: STATUS_COLORS[item.status] || COLORS[i % COLORS.length] }} />
-                      <span style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--grey-500)', textTransform: 'uppercase' }}>{item.status}</span>
-                    </div>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 900, color: 'var(--grey-900)' }}>{item.count}</span>
+                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: STATUS_COLORS[item.status] || COLORS[i % COLORS.length] }} />
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--grey-600)' }}>{item.status}</span>
+                    <span style={{ marginLeft: 'auto', fontSize: '0.75rem', fontWeight: 800, color: 'var(--tata-blue)' }}>{item.count}</span>
                  </div>
                ))}
             </div>
           </div>
         </div>
 
-        {/* Telecaller Remark — Standardized side-by-side Layout (also c        {/* ── RIGHT COLUMN: TELECALLER REMARK ── */}
-        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 20, height: 350, display: 'flex', flexDirection: 'column' }}>
-          <div className="card-header" style={{ padding: '12px 20px', borderBottom: '1px solid var(--grey-50)' }}>
-            <div className="card-title" style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
+        {/* Telecaller Remark — Standardized side-by-side Layout (also c        {/* Telecaller Remark — High-Density Two-Column Layout */}
+        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 320, display: 'flex', flexDirection: 'column' }}>
+          <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
+            <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <MessageSquare size={16} color="var(--tata-blue)" /> Telecaller Remark
             </div>
           </div>
-          <div className="card-body" style={{ flex: 1, display: 'grid', gridTemplateColumns: '0.7fr 1.3fr', gap: 15, padding: '15px 20px', alignItems: 'center' }}>
-            {/* Internal Left: Pie Chart (Reduced Size) */}
-            <div style={{ position: 'relative', height: 160, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <div style={{ width: '100%', height: '100%', position: 'relative' }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie data={data?.remark_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={3} stroke="none">
-                      {(data?.remark_distribution || []).map((entry, i) => (
-                        <Cell key={i} fill={COLORS[i % COLORS.length]} />
-                      ))}
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-                <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
-                  <div style={{ fontSize: '0.45rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase' }}>REMARKS</div>
-                  <div style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.remark_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
-                </div>
+          <div className="card-body" style={{ display: 'grid', gridTemplateColumns: '180px 1fr', gap: 20, padding: '10px 24px', alignItems: 'center', height: '100%' }}>
+            {/* LEFT SIDE: DONUT CHART (Compact) */}
+            <div style={{ position: 'relative', height: 160 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={data?.remark_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={3} stroke="none">
+                    {(data?.remark_distribution || []).map((entry, i) => (
+                      <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                    ))}
+                  </Pie>
+                </PieChart>
+              </ResponsiveContainer>
+              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.5rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase' }}>Remark</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.remark_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
               </div>
             </div>
-
-            {/* Internal Right: Remark Grid (2 Columns, More Compact) */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 10px', alignContent: 'center' }}>
-              {(data?.remark_distribution || []).map((item, i) => {
-                const total = (data?.remark_distribution || []).reduce((a, b) => a + b.count, 0);
-                const percent = total > 0 ? Math.round((item.count / total) * 100) : 0;
-                return (
-                  <div key={i} style={{ 
-                    display: 'flex', flexDirection: 'column', gap: 2, padding: '6px 10px', 
-                    background: 'var(--grey-50)', borderRadius: 8, border: '1px solid var(--grey-100)',
-                    minWidth: 0
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                      <div style={{ width: 5, height: 5, borderRadius: '50%', background: COLORS[i % COLORS.length], flexShrink: 0 }} />
-                      <span style={{ fontSize: '0.6rem', fontWeight: 800, color: 'var(--grey-400)', textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.status}</span>
+            {/* RIGHT SIDE: REMARK LIST — Two Columns Grid */}
+            <div style={{ height: '100%', display: 'flex', alignItems: 'center' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 12px', width: '100%' }}>
+                {(data?.remark_distribution || []).map((item, i) => {
+                  const total = (data?.remark_distribution || []).reduce((a, b) => a + b.count, 0);
+                  const percent = total > 0 ? Math.round((item.count / total) * 100) : 0;
+                  return (
+                    <div key={i} style={{ 
+                      display: 'flex', alignItems: 'center', justifyContent: 'space-between', 
+                      padding: '8px 12px', background: 'var(--grey-50)', borderRadius: 8, 
+                      border: '1px solid var(--grey-100)', minWidth: 0 
+                    }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, flex: 1 }}>
+                        <div style={{ width: 6, height: 6, borderRadius: '50%', background: COLORS[i % COLORS.length], flexShrink: 0 }} />
+                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--grey-700)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }} title={item.status}>{item.status}</span>
+                      </div>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--tata-blue)', marginLeft: 6 }}>{percent}%</span>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                       <span style={{ fontSize: '0.85rem', fontWeight: 900, color: 'var(--grey-900)' }}>{item.count}</span>
-                       <span style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--tata-blue)' }}>{percent}%</span>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>    </div>

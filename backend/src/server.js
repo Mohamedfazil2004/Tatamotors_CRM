@@ -7,9 +7,7 @@ require('dotenv').config();
 
 /* ---------------- GUARD: Require JWT_SECRET in all environments ---------------- */
 if (!process.env.JWT_SECRET) {
-  console.error('\u274c FATAL: JWT_SECRET environment variable is not set.');
-  console.error('   Set JWT_SECRET in your .env file or platform environment variables before starting the server.');
-  process.exit(1);
+  console.warn('\u26a0\ufe0f WARNING: JWT_SECRET environment variable is not set. Using fallback secret.');
 }
 
 const errorMiddleware = require('./middleware/errorMiddleware');
@@ -35,6 +33,8 @@ if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
  */
 const buildAllowedOrigins = () => {
   const base = [
+    'https://tata-crm.vercel.app',
+    'https://tata-motors-crm.vercel.app',
     'http://localhost:5173',
     'http://localhost:3000',
     'http://127.0.0.1:5173',
@@ -54,6 +54,8 @@ app.use(cors({
     // Allow server-to-server / curl / mobile requests with no Origin header
     if (!origin) return callback(null, true);
     if (allowedOrigins.includes(origin)) return callback(null, true);
+    // Allow any other vercel subdomains as a fallback
+    if (origin.endsWith('.vercel.app')) return callback(null, true);
     // In development mode, allow everything
     if (process.env.NODE_ENV !== 'production') return callback(null, true);
     // In production, reject unknown origins

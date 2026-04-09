@@ -1761,3 +1761,14 @@ html, body {
     padding-right: 15px !important;
   }
 }
+
+
+/* Responsive visibility rules */
+@media (min-width: 769px) {
+  .desktop-hide { display: none !important; }
+  .mobile-hide { display: block !important; }
+}
+@media (max-width: 768px) {
+  .mobile-hide { display: none !important; }
+  .desktop-hide { display: block !important; }
+}

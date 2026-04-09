@@ -114,48 +114,15 @@ export default function Reports() {
           <div className="card col-12">
             <div className="card-header"><div className="card-title"><TrendingUp size={16} /> Dealer Performance Analytics (%)</div></div>
             <div className="card-body chart-card-body" style={{ padding: '24px 10px' }}>
-              <div className="mobile-hide">
-                <ResponsiveContainer width="100%" height={320}>
-                  <BarChart data={data || []} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--grey-50)" />
-                    <XAxis dataKey="dealer_name" tick={{ fontSize: 10, fontWeight: 700, fill: 'var(--grey-500)' }} interval={0} angle={-30} textAnchor="end" dy={15} />
-                    <YAxis tick={{ fontSize: 11, fill: 'var(--grey-400)' }} unit="%" />
-                    <Tooltip cursor={{ fill: 'var(--grey-50)' }} contentStyle={{ borderRadius: 12, border: 'none', boxShadow: 'var(--shadow-lg)' }} />
-                    <Bar dataKey="conversion_rate" name="Completed %" fill="var(--tata-blue)" radius={[6, 6, 0, 0]} barSize={40} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-
-              {/* Mobile View Rework - Performance Scorecards */}
-              <div className="desktop-hide">
-                 {(data || []).map((dealer, idx) => (
-                   <div key={idx} className="dealer-perf-mobile-card" style={{ marginBottom: 12, borderLeft: '5px solid var(--tata-blue)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                        <div>
-                          <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>{dealer.dealer_name}</h4>
-                          <span style={{ fontSize: '0.7rem', color: 'var(--grey-400)' }}>Performance Analytics</span>
-                        </div>
-                        <div style={{ background: 'var(--tata-blue-50)', color: 'var(--tata-blue)', padding: '4px 10px', borderRadius: 8, fontWeight: 900, fontSize: '0.9rem' }}>
-                          {dealer.conversion_rate}%
-                        </div>
-                      </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 15 }}>
-                         <div style={{ textAlign: 'center' }}>
-                            <div className="mobile-label">Total</div>
-                            <div className="mobile-value">{dealer.total_leads}</div>
-                         </div>
-                         <div style={{ textAlign: 'center' }}>
-                            <div className="mobile-label">Done</div>
-                            <div className="mobile-value" style={{ color: 'var(--green-600)' }}>{dealer.completed}</div>
-                         </div>
-                         <div style={{ textAlign: 'center' }}>
-                            <div className="mobile-label">Pending</div>
-                            <div className="mobile-value" style={{ color: 'var(--orange-600)' }}>{dealer.in_progress}</div>
-                         </div>
-                      </div>
-                   </div>
-                 ))}
-              </div>
+              <ResponsiveContainer width="100%" height={320}>
+                <BarChart data={data || []} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--grey-50)" />
+                  <XAxis dataKey="dealer_name" tick={{ fontSize: 10, fontWeight: 700, fill: 'var(--grey-500)' }} interval={0} angle={-30} textAnchor="end" dy={15} />
+                  <YAxis tick={{ fontSize: 11, fill: 'var(--grey-400)' }} unit="%" />
+                  <Tooltip cursor={{ fill: 'var(--grey-50)' }} contentStyle={{ borderRadius: 12, border: 'none', boxShadow: 'var(--shadow-lg)' }} />
+                  <Bar dataKey="conversion_rate" name="Completed %" fill="var(--tata-blue)" radius={[6, 6, 0, 0]} barSize={40} />
+                </BarChart>
+              </ResponsiveContainer>
             </div>
           </div>
         </div>

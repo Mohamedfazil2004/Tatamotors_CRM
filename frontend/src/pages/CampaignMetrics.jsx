@@ -95,7 +95,7 @@ export default function CampaignMetrics() {
         )}
       </div>
 
-      <div className="stats-grid mobile-stack" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', marginBottom: 24, gap: 16 }}>
+      <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', marginBottom: 24, gap: 16 }}>
         <MetricCard label="Global Ad Spend" value={`₹${totalSpend.toLocaleString('en-IN')}`} icon={DollarSign} color="blue" />
         <MetricCard label="Total Leads Captured" value={totalLeads.toLocaleString()} icon={Users} color="orange" />
         <MetricCard label="Average CPL" value={`₹${avgCPL}`} icon={Award} color="green" />

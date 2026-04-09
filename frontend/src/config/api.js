@@ -1,11 +1,17 @@
 /**
  * CENTRALIZED API CONFIGURATION
- * 
- * The frontend is on Vercel. The backend is on Railway.
- * We hardcode the Railway URL as a fallback to guarantee it ALWAYS works.
+ * -----------------------------------------------------------------------
+ * Set VITE_API_URL in your frontend .env file for each environment:
+ *
+ *   Local dev   → Leave VITE_API_URL unset (Vite proxy handles /api → localhost:3000)
+ *   Vercel      → VITE_API_URL=https://your-backend.railway.app/api
+ *   OVHcloud    → VITE_API_URL=https://api.yourdomain.com/api
+ *   DigitalOcean→ VITE_API_URL=https://api.yourdomain.com/api
+ *
+ * NEVER hardcode a platform-specific URL here.
+ * -----------------------------------------------------------------------
  */
-const RAILWAY_URL = "https://tatacrm-production.up.railway.app/api";
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || RAILWAY_URL;
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+//  ↑ Falls back to '/api' so Vite's dev proxy (vite.config.js) works without an env file
 
 export default API_BASE_URL;

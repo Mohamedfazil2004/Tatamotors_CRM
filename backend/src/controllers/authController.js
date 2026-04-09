@@ -55,8 +55,8 @@ exports.login = async (req, res, next) => {
         role: user.role,
         full_name: user.full_name 
       },
-      process.env.JWT_SECRET || 'Tata_CRM_2026_Prod_Secret',
-      { expiresIn: '7d' }
+      process.env.JWT_SECRET,
+      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 
     // 5. Response

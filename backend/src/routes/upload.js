@@ -6,19 +6,24 @@ const db = require('../config/database');
 const { authenticate, authorize } = require('../middleware/auth');
 const router = express.Router();
 
+// Upload directory — consistent with server.js static serving
+const UPLOADS_DIR = path.join(__dirname, '..', '..', 'uploads');
+
 // Configure multer for file uploads
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, path.join(__dirname, '../../uploads'));
+    cb(null, UPLOADS_DIR);
   },
   filename: (req, file, cb) => {
     cb(null, `leads_${Date.now()}_${file.originalname}`);
   }
 });
 
+const MAX_MB = parseInt(process.env.UPLOAD_MAX_SIZE_MB || '50', 10);
+
 const upload = multer({
   storage,
-  limits: { fileSize: 50 * 1024 * 1024 }, // 50MB limit
+  limits: { fileSize: MAX_MB * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     if (['.xlsx', '.xls', '.csv'].includes(ext)) {

@@ -165,10 +165,10 @@ export default function DealerDashboard() {
                 </div>
               </div>
 
-              </div>
+            </div>
           </div>
         </div>
-      </div>
+
 
       {/* DSE-Wise Distribution for Dealer */}
       {user?.role === 'dealer' && (

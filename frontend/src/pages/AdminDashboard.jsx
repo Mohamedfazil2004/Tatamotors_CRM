@@ -136,8 +136,8 @@ export default function AdminDashboard() {
               <Activity size={16} color="var(--tata-blue)" /> Status Overview
             </div>
           </div>
-          <div className="card-body" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', padding: '10px 24px' }}>
-            <div style={{ position: 'relative', width: '100%', maxWidth: 260, height: 200 }}>
+          <div className="card-body mobile-stack" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', padding: '10px 24px' }}>
+            <div className="mobile-center-chart" style={{ position: 'relative', width: '100%', maxWidth: 260, height: 200 }}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie data={data?.status_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={4} stroke="none">
@@ -154,7 +154,7 @@ export default function AdminDashboard() {
               </div>
             </div>
             {/* Status Legend - Balanced side list if needed, or centered bottom */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 140, marginLeft: 20 }}>
+            <div className="mobile-hide" style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 140, marginLeft: 20 }}>
                {(data?.status_distribution || []).map((item, i) => (
                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <div style={{ width: 8, height: 8, borderRadius: '50%', background: STATUS_COLORS[item.status] || COLORS[i % COLORS.length] }} />
@@ -173,9 +173,9 @@ export default function AdminDashboard() {
               <MessageSquare size={16} color="var(--tata-blue)" /> Telecaller Remark
             </div>
           </div>
-          <div className="card-body" style={{ display: 'flex', gap: 20, padding: '20px 24px', alignItems: 'center', flex: 1, overflow: 'hidden' }}>
+          <div className="card-body mobile-stack" style={{ display: 'flex', gap: 20, padding: '20px 24px', alignItems: 'center', flex: 1, overflow: 'hidden' }}>
             {/* LEFT SIDE: DONUT CHART (50%) */}
-            <div style={{ flex: '0 0 45%', position: 'relative', height: 180, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div className="mobile-center-chart" style={{ flex: '0 0 45%', position: 'relative', height: 180, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <div style={{ width: '100%', height: '100%' }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -194,7 +194,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* RIGHT SIDE: REMARK LIST — High density List (55%) */}
-            <div style={{ flex: '0 0 55%', overflowY: 'auto', maxHeight: '100%', paddingRight: 4 }}>
+            <div className="mobile-hide" style={{ flex: '0 0 55%', overflowY: 'auto', maxHeight: '100%', paddingRight: 4 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {(data?.remark_distribution || []).map((item, i) => {
                   const total = (data?.remark_distribution || []).reduce((a, b) => a + b.count, 0);
@@ -222,17 +222,46 @@ export default function AdminDashboard() {
         <div className="card col-12">
           <div className="card-header"><div className="card-title"><Building2 size={16} /> Telecaller Performance by Dealer</div></div>
           <div className="card-body" style={{ padding: '24px 10px' }}>
-            <ResponsiveContainer width="100%" height={320}>
-              <BarChart data={chartData.slice(0, 10)} margin={{ top: 20, right: 30, left: 10, bottom: 60 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--grey-50)" />
-                <XAxis dataKey="dealer_name" tick={{ fontSize: 10, fontWeight: 700 }} angle={-30} textAnchor="end" interval={0} dy={15} />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Legend verticalAlign="top" height={40} wrapperStyle={{ fontSize: '0.85rem', fontWeight: 600 }} />
-                <Bar dataKey="total_leads" name="Total Leads" fill="#003A8F" radius={[4, 4, 0, 0]} barSize={32} />
-                <Bar dataKey="completed" name="Completed" fill="#12B76A" radius={[4, 4, 0, 0]} barSize={32} />
-              </BarChart>
-            </ResponsiveContainer>
+            <div className="mobile-hide">
+              <ResponsiveContainer width="100%" height={320}>
+                <BarChart data={chartData.slice(0, 10)} margin={{ top: 20, right: 30, left: 10, bottom: 60 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--grey-50)" />
+                  <XAxis dataKey="dealer_name" tick={{ fontSize: 10, fontWeight: 700 }} angle={-30} textAnchor="end" interval={0} dy={15} />
+                  <YAxis tick={{ fontSize: 11 }} />
+                  <Tooltip />
+                  <Legend verticalAlign="top" height={40} wrapperStyle={{ fontSize: '0.85rem', fontWeight: 600 }} />
+                  <Bar dataKey="total_leads" name="Total Leads" fill="#003A8F" radius={[4, 4, 0, 0]} barSize={32} />
+                  <Bar dataKey="completed" name="Completed" fill="#12B76A" radius={[4, 4, 0, 0]} barSize={32} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+            
+            {/* Mobile View Rework - Dealer Performance Cards */}
+            <div className="desktop-hide" style={{ padding: '0 10px' }}>
+              {chartData.slice(0, 10).map((dealer, idx) => (
+                <div key={idx} className="dealer-perf-mobile-card">
+                  <div className="dealer-perf-header">
+                    <div style={{ width: 40, height: 40, borderRadius: 10, bgcolor: 'var(--grey-50)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--tata-blue)', fontWeight: 900 }}>
+                      <Building2 size={20} />
+                    </div>
+                    <div>
+                      <h4 style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', margin: 0 }}>{dealer.dealer_name}</h4>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--grey-400)' }}>Performance ID: #{100+idx}</span>
+                    </div>
+                  </div>
+                  <div className="dealer-perf-stats">
+                    <div className="perf-stat-box">
+                      <div className="mobile-label">Total Leads</div>
+                      <div className="mobile-value" style={{ color: 'var(--tata-blue)', fontSize: '1rem' }}>{dealer.total_leads}</div>
+                    </div>
+                    <div className="perf-stat-box" style={{ borderLeftColor: 'var(--green-500)' }}>
+                      <div className="mobile-label">Completed</div>
+                      <div className="mobile-value" style={{ color: 'var(--green-600)', fontSize: '1rem' }}>{dealer.completed}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

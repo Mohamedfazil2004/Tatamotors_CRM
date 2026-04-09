@@ -1702,3 +1702,95 @@ html, body {
 }
 
 
+
+
+/* Mobile Optimization Utilities */
+@media (max-width: 768px) {
+  .mobile-center-chart {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+  
+  .mobile-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+  }
+
+  .mobile-hide {
+    display: none !important;
+  }
+  
+  .mobile-card-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .mobile-table-card {
+    background: #fff;
+    border: 1px solid var(--grey-100);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mobile-table-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--grey-50);
+  }
+
+  .mobile-table-row:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--grey-500);
+  }
+
+  .mobile-value {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--grey-900);
+  }
+
+  /* Telecaller Performance Dealer UI Rework */
+  .dealer-perf-mobile-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+    border: 1px solid #e3e6f0;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .dealer-perf-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+  }
+
+  .dealer-perf-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .perf-stat-box {
+    background: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    border-left: 4px solid var(--tata-blue);
+  }
+}

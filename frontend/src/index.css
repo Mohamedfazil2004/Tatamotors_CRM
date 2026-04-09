@@ -1702,3 +1702,62 @@ html, body {
 }
 
 
+
+
+/* Refined Mobile-Only UI Improvements */
+@media (max-width: 768px) {
+  .mobile-center-flex {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .mobile-hide { display: none !important; }
+  .desktop-hide { display: block !important; }
+
+  /* Cleaner Table-to-Card Replacement */
+  .mobile-data-card {
+    background: #fff;
+    border: 1px solid var(--grey-100);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .mobile-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--grey-50);
+  }
+
+  .mobile-card-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .mobile-card-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--grey-400);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .mobile-card-value {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--grey-800);
+  }
+
+  /* Specific fix for squashed charts */
+  .mobile-chart-container {
+    padding-left: 0 !important;
+    padding-right: 15px !important;
+  }
+}

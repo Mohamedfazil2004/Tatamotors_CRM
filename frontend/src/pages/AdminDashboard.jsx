@@ -222,15 +222,28 @@ export default function AdminDashboard() {
         <div className="card col-12">
           <div className="card-header"><div className="card-title"><Building2 size={16} /> Telecaller Performance by Dealer</div></div>
           <div className="card-body" style={{ padding: '24px 10px' }}>
-            <ResponsiveContainer width="100%" height={320}>
-              <BarChart data={chartData.slice(0, 10)} margin={{ top: 20, right: 30, left: 10, bottom: 60 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--grey-50)" />
-                <XAxis dataKey="dealer_name" tick={{ fontSize: 10, fontWeight: 700 }} angle={-30} textAnchor="end" interval={0} dy={15} />
-                <YAxis tick={{ fontSize: 11 }} />
+            <ResponsiveContainer width="100%" height={window.innerWidth < 768 ? 450 : 320}>
+              <BarChart 
+                layout={window.innerWidth < 768 ? "vertical" : "horizontal"}
+                data={chartData.slice(0, 10)} 
+                margin={{ top: 20, right: 30, left: window.innerWidth < 768 ? 40 : 10, bottom: window.innerWidth < 768 ? 20 : 60 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" vertical={window.innerWidth < 768} horizontal={window.innerWidth >= 768} stroke="var(--grey-50)" />
+                {window.innerWidth < 768 ? (
+                  <>
+                    <XAxis type="number" tick={{ fontSize: 10 }} />
+                    <YAxis dataKey="dealer_name" type="category" tick={{ fontSize: 9, fontWeight: 700 }} width={80} />
+                  </>
+                ) : (
+                  <>
+                    <XAxis dataKey="dealer_name" tick={{ fontSize: 10, fontWeight: 700 }} angle={-30} textAnchor="end" interval={0} dy={15} />
+                    <YAxis tick={{ fontSize: 11 }} />
+                  </>
+                )}
                 <Tooltip />
                 <Legend verticalAlign="top" height={40} wrapperStyle={{ fontSize: '0.85rem', fontWeight: 600 }} />
-                <Bar dataKey="total_leads" name="Total Leads" fill="#003A8F" radius={[4, 4, 0, 0]} barSize={32} />
-                <Bar dataKey="completed" name="Completed" fill="#12B76A" radius={[4, 4, 0, 0]} barSize={32} />
+                <Bar dataKey="total_leads" name="Total Leads" fill="#003A8F" radius={window.innerWidth < 768 ? [0, 4, 4, 0] : [4, 4, 0, 0]} barSize={window.innerWidth < 768 ? 16 : 32} />
+                <Bar dataKey="completed" name="Completed" fill="#12B76A" radius={window.innerWidth < 768 ? [0, 4, 4, 0] : [4, 4, 0, 0]} barSize={window.innerWidth < 768 ? 16 : 32} />
               </BarChart>
             </ResponsiveContainer>
           </div>

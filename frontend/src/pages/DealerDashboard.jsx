@@ -92,11 +92,11 @@ export default function DealerDashboard() {
       {/* Charts row — side-by-side on desktop, stacked on mobile */}
       <div className="dashboard-grid" style={{ gap: '20px' }}>
         {/* Lead Status */}
-        <div className="card col-4">
+        <div className="card col-6">
           <div className="card-header" style={{ padding: '12px 20px' }}>
             <div className="card-title" style={{ fontSize: '0.9rem' }}>Lead Status Overview</div>
           </div>
-          <div className="card-body" style={{ padding: '16px' }}>
+          <div className="card-body" style={{ padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100%' }}>
             <ResponsiveContainer width="100%" height={180}>
               <PieChart>
                 <Pie data={data?.status_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius={50} outerRadius={72} paddingAngle={4}>
@@ -107,7 +107,7 @@ export default function DealerDashboard() {
                 <Tooltip />
               </PieChart>
             </ResponsiveContainer>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginTop: 12 }}>
               {(data?.status_distribution || []).map((d, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--grey-50)', borderRadius: 8 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -121,77 +121,51 @@ export default function DealerDashboard() {
           </div>
         </div>
 
-        {/* Combined Insights */}
-        <div className="card col-8">
+        {/* Telecaller Remark Section */}
+        <div className="card col-6">
           <div className="card-header" style={{ padding: '12px 20px' }}>
-            <div className="card-title" style={{ fontSize: '0.9rem' }}>Lead Activity Insights</div>
+            <div className="card-title" style={{ fontSize: '0.9rem' }}>Telecaller Remarks</div>
           </div>
-          <div className="card-body" style={{ padding: '16px' }}>
-            {/* 2-col on desktop, 1-col on mobile */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20 }}>
+          <div className="card-body" style={{ padding: '24px' }}>
               {/* Telecaller Remarks */}
               <div>
                 <h4 style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--grey-500)', marginBottom: 12, textAlign: 'center', textTransform: 'uppercase' }}>
                   Telecaller Remarks
                 </h4>
-                <ResponsiveContainer width="100%" height={150}>
-                  <PieChart>
-                    <Pie data={data?.remark_distribution || []} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={42} outerRadius={62} paddingAngle={3}>
-                      {(data?.remark_distribution || []).map((e, i) => (
-                        <Cell key={i} fill={REMARK_COLORS[i % REMARK_COLORS.length]} />
-                      ))}
-                    </Pie>
-                    <Tooltip contentStyle={{ borderRadius: 10, fontSize: '0.7rem' }} />
-                  </PieChart>
-                </ResponsiveContainer>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 12, maxHeight: 140, overflowY: 'auto' }}>
-                  {(() => {
-                    const total = (data?.remark_distribution || []).reduce((acc, curr) => acc + curr.value, 0);
-                    return (data?.remark_distribution || []).map((item, index) => (
-                      <div key={index} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '5px 8px', background: 'var(--grey-50)', borderRadius: 6 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>
-                          <div style={{ width: 5, height: 5, borderRadius: '50%', background: REMARK_COLORS[index % REMARK_COLORS.length], flexShrink: 0 }} />
-                          <span style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--grey-700)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</span>
+                
+                <div className="telecaller-layout">
+                  <div className="telecaller-chart">
+                    <ResponsiveContainer width="100%" height={150}>
+                      <PieChart>
+                        <Pie data={data?.remark_distribution || []} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={42} outerRadius={62} paddingAngle={3}>
+                          {(data?.remark_distribution || []).map((e, i) => (
+                            <Cell key={i} fill={REMARK_COLORS[i % REMARK_COLORS.length]} />
+                          ))}
+                        </Pie>
+                        <Tooltip contentStyle={{ borderRadius: 10, fontSize: '0.7rem' }} />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+
+                  <div className="remark-grid">
+                    {(data?.remark_distribution || []).map((item, index) => {
+                      const total = (data?.remark_distribution || []).reduce((acc, curr) => acc + curr.value, 0);
+                      const percent = Math.round((item.value / total) * 100) || 0;
+                      return (
+                        <div className="remark-item" key={index} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>
+                            <div style={{ width: 5, height: 5, borderRadius: '50%', background: REMARK_COLORS[index % REMARK_COLORS.length], flexShrink: 0 }} />
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</span>
+                          </div>
+                          <span style={{ fontWeight: 800, color: 'var(--tata-blue)', marginLeft: 8 }}>{percent}%</span>
                         </div>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--tata-blue)', flexShrink: 0 }}>{Math.round((item.value / total) * 100)}%</span>
-                      </div>
-                    ));
-                  })()}
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
-              {/* Deal Stage */}
-              <div>
-                <h4 style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--grey-500)', marginBottom: 12, textAlign: 'center', textTransform: 'uppercase' }}>
-                  {user?.role === 'dse' ? 'My Deal Stages' : 'Main Deal Stages'}
-                </h4>
-                <ResponsiveContainer width="100%" height={150}>
-                  <PieChart>
-                    <Pie data={(data?.deal_stage_distribution || []).filter(d => d.name)} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={42} outerRadius={62} paddingAngle={3}>
-                      {(data?.deal_stage_distribution || []).filter(d => d.name).map((e, i) => (
-                        <Cell key={i} fill={['#003A8F', '#12B76A', '#F79009', '#D32F2F', '#7B1FA2', '#1565C0'][i % 6]} />
-                      ))}
-                    </Pie>
-                    <Tooltip contentStyle={{ borderRadius: 10, fontSize: '0.7rem' }} />
-                  </PieChart>
-                </ResponsiveContainer>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 12, maxHeight: 140, overflowY: 'auto' }}>
-                  {(() => {
-                    const filtered = (data?.deal_stage_distribution || []).filter(d => d.name);
-                    const total = filtered.reduce((acc, curr) => acc + curr.value, 0);
-                    return filtered.map((item, index) => (
-                      <div key={index} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '5px 8px', background: 'var(--grey-50)', borderRadius: 6 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <div style={{ width: 5, height: 5, borderRadius: '50%', background: ['#003A8F', '#12B76A', '#F79009', '#D32F2F', '#7B1FA2', '#1565C0'][index % 6], flexShrink: 0 }} />
-                          <span style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--grey-700)' }}>{item.name}</span>
-                        </div>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--tata-blue)' }}>{Math.round((item.value / total) * 100)}%</span>
-                      </div>
-                    ));
-                  })()}
-                </div>
               </div>
-            </div>
           </div>
         </div>
       </div>

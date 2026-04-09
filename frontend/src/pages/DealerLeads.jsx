@@ -532,25 +532,25 @@ function LeadTable({ leads, onRefresh, role, type, filters, onFilterChange, filt
       `}</style>
       {/* Desktop table */}
       <div className="card lead-table-desktop" style={{ border: 'none', boxShadow: 'var(--shadow-sm)', overflow: 'visible', borderRadius: 16 }}>
-        <table className="data-table">
+        <table className="data-table" style={{ width: '100%', tableLayout: 'fixed' }}>
           <thead>
             <tr>
-              <th style={{ minWidth: 130, paddingLeft: 12 }}>
-                <MultiSelectFilter label={isDSE ? "Name" : "Name"} options={nameOptions} selected={filters.name || []} onChange={(v) => onFilterChange('name', v)} />
+              <th style={{ width: isDSE ? '16%' : '14%', paddingLeft: 12 }}>
+                <MultiSelectFilter label="Name" options={nameOptions} selected={filters.name || []} onChange={(v) => onFilterChange('name', v)} />
               </th>
-              <th style={{ minWidth: 100 }}>
+              <th style={{ width: isDSE ? '12%' : '10%' }}>
                 <MultiSelectFilter label="Location" options={locationOptions} selected={filters.location || []} onChange={(v) => onFilterChange('location', v)} />
               </th>
-              <th style={{ minWidth: 110 }}>
+              <th style={{ width: isDSE ? '14%' : '12%' }}>
                 <MultiSelectFilter label="Phone" options={phoneOptions} selected={filters.phone || []} onChange={(v) => onFilterChange('phone', v)} />
               </th>
-              <th style={{ minWidth: 110 }}><MultiSelectFilter label="Vehicle" options={modelOptions} selected={filters.model || []} onChange={(v) => onFilterChange('model', v)} /></th>
-              <th style={{ minWidth: 135 }}><MultiSelectFilter label="Remark" options={REMARK_OPTIONS} selected={filters.remark || []} onChange={(v) => onFilterChange('remark', v)} /></th>
-              {!isDSE && showFollowupDate && <th style={{ minWidth: 140 }}>TLC Appt</th>}
-              {!isDSE && <th style={{ minWidth: 90 }}><MultiSelectFilter label="DSE" options={dseOptions.length ? dseOptions : DSE_OPTIONS} selected={filters.allocation || []} onChange={(v) => onFilterChange('allocation', v)} /></th>}
-              {showFieldInsight && <th style={{ textAlign: 'center', width: 85, fontSize: '0.68rem', fontWeight: 800, color: 'var(--grey-500)', textTransform: 'uppercase', letterSpacing: 0.5 }}>Log</th>}
-              <th style={{ minWidth: 130, paddingLeft: 10 }}><MultiSelectFilter label="Progress" options={statusOptions} selected={filters.progress || []} onChange={(v) => onFilterChange('progress', v)} /></th>
-              {isDSE && <th style={{ width: 60, paddingRight: 12 }}>Edit</th>}
+              <th style={{ width: isDSE ? '12%' : '10%' }}><MultiSelectFilter label="Vehicle" options={modelOptions} selected={filters.model || []} onChange={(v) => onFilterChange('model', v)} /></th>
+              <th style={{ width: isDSE ? '18%' : '15%' }}><MultiSelectFilter label="Remark" options={REMARK_OPTIONS} selected={filters.remark || []} onChange={(v) => onFilterChange('remark', v)} /></th>
+              {!isDSE && showFollowupDate && <th style={{ width: '13%' }}>TLC Appt</th>}
+              {!isDSE && <th style={{ width: '10%' }}><MultiSelectFilter label="DSE" options={dseOptions.length ? dseOptions : DSE_OPTIONS} selected={filters.allocation || []} onChange={(v) => onFilterChange('allocation', v)} /></th>}
+              {showFieldInsight && <th style={{ textAlign: 'center', width: isDSE ? '8%' : '6%', fontSize: '0.68rem', fontWeight: 800, color: 'var(--grey-500)', textTransform: 'uppercase', letterSpacing: 0.5 }}>Log</th>}
+              <th style={{ width: isDSE ? '12%' : '10%', paddingLeft: 10 }}><MultiSelectFilter label="Progress" options={statusOptions} selected={filters.progress || []} onChange={(v) => onFilterChange('progress', v)} /></th>
+              {isDSE && <th style={{ width: '8%', paddingRight: 12 }}>Edit</th>}
             </tr>
           </thead>
           <tbody>
@@ -558,7 +558,7 @@ function LeadTable({ leads, onRefresh, role, type, filters, onFilterChange, filt
               <tr key={l.id}>
                 <td style={{ paddingLeft: 12 }}>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span style={{ fontWeight: 700, color: 'var(--tata-blue)', fontSize: '0.9rem' }}>{l.full_name}</span>
+                    <span style={{ fontWeight: 700, color: 'var(--tata-blue)', fontSize: '0.9rem', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }} title={l.full_name}>{l.full_name}</span>
                     {isDSE && l.customer_appointment_date && (
                       <div style={{ marginTop: 6 }}>
                         <span style={{ fontSize: '0.72rem', color: 'var(--orange-500)', fontWeight: 800, background: 'var(--yellow-50)', padding: '2px 8px', borderRadius: 6, display: 'inline-flex', alignItems: 'center', gap: 4, border: '1px solid rgba(247, 144, 9, 0.1)' }}>
@@ -576,11 +576,11 @@ function LeadTable({ leads, onRefresh, role, type, filters, onFilterChange, filt
                 </td>
                 <td>
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <a href={`tel:${l.phone_number}`} style={{ color: 'var(--green-600)', fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none' }}><Phone size={10} style={{ marginRight: 4 }} />{l.phone_number || '—'}</a>
+                    <a href={`tel:${l.phone_number}`} style={{ display: 'inline-flex', alignItems: 'center', color: 'var(--green-600)', fontWeight: 700, fontSize: '0.8rem', textDecoration: 'none', whiteSpace: 'nowrap' }}><Phone size={10} style={{ marginRight: 4, flexShrink: 0 }} />{l.phone_number || '—'}</a>
                   </div>
                 </td>
                 <td>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 6px', background: 'var(--tata-blue-50)', color: 'var(--tata-blue)', borderRadius: 6, fontSize: '0.7rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 6px', background: 'var(--tata-blue-50)', color: 'var(--tata-blue)', borderRadius: 6, fontSize: '0.7rem', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
                     <Truck size={10} /> {formatModel(l.model)}
                   </div>
                 </td>
@@ -605,7 +605,7 @@ function LeadTable({ leads, onRefresh, role, type, filters, onFilterChange, filt
                       <input 
                         type="date" 
                         className="form-control" 
-                        style={{ height: 32, fontSize: '0.75rem', width: 105, minHeight: 'auto', padding: '4px 8px' }} 
+                        style={{ height: 32, fontSize: '0.75rem', width: '100%', minWidth: 80, minHeight: 'auto', padding: '4px 8px' }} 
                         id={`date-${l.id}`}
                         defaultValue={l.follow_up_date ? new Date(l.follow_up_date).toLocaleDateString('en-CA') : ''} 
                       />
@@ -680,13 +680,14 @@ function LeadTable({ leads, onRefresh, role, type, filters, onFilterChange, filt
                         fontWeight: 800, 
                         fontSize: '0.72rem', 
                         height: 28, 
-                        width: 130, 
+                        width: '100%', 
                         cursor: 'pointer',
-                        padding: '0 24px 0 12px',
+                        padding: '0 20px 0 8px',
                         border: '1px solid currentColor',
                         borderRadius: 100,
                         textAlign: 'left',
-                        outline: 'none'
+                        outline: 'none',
+                        textOverflow: 'ellipsis'
                       }} 
                       value={l.status} 
                       onChange={async (e) => {

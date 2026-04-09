@@ -557,7 +557,7 @@ function LeadTable({ leads, onRefresh, role, type, filters, onFilterChange, filt
               </th>
               <th style={{ width: isDSE ? '12%' : '10%' }}><MultiSelectFilter label="Vehicle" options={modelOptions} selected={filters.model || []} onChange={(v) => onFilterChange('model', v)} /></th>
               <th style={{ width: isDSE ? '18%' : '15%' }}><MultiSelectFilter label="Remark" options={REMARK_OPTIONS} selected={filters.remark || []} onChange={(v) => onFilterChange('remark', v)} /></th>
-              {!isDSE && showFollowupDate && <th style={{ width: '13%' }}>TLC Appt</th>}
+              {!isDSE && showFollowupDate && <th style={{ width: '13%' }}>Follow-up Date</th>}
               {!isDSE && <th style={{ width: '10%' }}><MultiSelectFilter label="DSE" options={dseOptions.length ? dseOptions : DSE_OPTIONS} selected={filters.allocation || []} onChange={(v) => onFilterChange('allocation', v)} /></th>}
               {showFieldInsight && <th style={{ textAlign: 'center', width: isDSE ? '8%' : '6%', fontSize: '0.68rem', fontWeight: 800, color: 'var(--grey-500)', textTransform: 'uppercase', letterSpacing: 0.5 }}>Log</th>}
               <th style={{ width: isDSE ? '12%' : '10%', paddingLeft: 10 }}><MultiSelectFilter label="Progress" options={statusOptions} selected={filters.progress || []} onChange={(v) => onFilterChange('progress', v)} /></th>

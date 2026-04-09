@@ -787,19 +787,11 @@ export default function DealerLeads() {
   const isDSE = user?.role === 'dse';
   let rawActive, rawFollowup, rawCompleted;
 
-  const isInRange = (dateStr) => {
-    if (!dateStr || !dateFrom || !dateTo) return true;
-    const d = new Date(dateStr).setHours(0,0,0,0);
-    const start = new Date(dateFrom).setHours(0,0,0,0);
-    const end = new Date(dateTo).setHours(0,0,0,0);
-    return d >= start && d <= end;
-  };
-
   const now = new Date().setHours(0, 0, 0, 0);
 
-  // A lead is scheduled if it has a follow-up date within the selected range AND that date is today or in the future
+  // A lead is scheduled if it has a follow-up date and that date is today or in the future
   const isScheduled = (l) => {
-    if (!l.follow_up_date || !isInRange(l.follow_up_date)) return false;
+    if (!l.follow_up_date) return false;
     
     // RULE (DSE): "Only leads with a Follow-up Date entered by the DSE should appear in Scheduled Follow-ups."
     if (isDSE && l.last_updated_by !== 'DSE') return false;

@@ -222,6 +222,16 @@ function DSEEditModal({ lead, onClose, onSave }) {
           </div>
           <div className="form-group">
             <label className="form-label">Geo Tag Photo</label>
+            {lead.jio_tag_photo && !photo && (
+              <div style={{ marginBottom: 12 }}>
+                <div style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--grey-400)', textTransform: 'uppercase', marginBottom: 6 }}>Current Photo</div>
+                <img 
+                  src={`${ASSET_BASE_URL}${lead.jio_tag_photo}`} 
+                  alt="Existing Geo Tag" 
+                  style={{ width: '100%', borderRadius: 10, border: '1px solid var(--grey-100)', maxHeight: 120, objectFit: 'cover' }} 
+                />
+              </div>
+            )}
             <div
               onClick={() => document.getElementById('geo-upload').click()}
               style={{
@@ -233,7 +243,7 @@ function DSEEditModal({ lead, onClose, onSave }) {
             >
               <Upload size={20} style={{ color: photo ? 'var(--tata-blue)' : 'var(--grey-400)', marginBottom: 4 }} />
               <div style={{ fontSize: '0.78rem', fontWeight: 600, color: photo ? 'var(--tata-blue)' : 'var(--grey-500)' }}>
-                {photo ? photo.name : 'Tap to Upload Geo Tag Photo'}
+                {photo ? photo.name : lead.jio_tag_photo ? 'Tap to Replace Photo' : 'Tap to Upload Geo Tag Photo'}
               </div>
             </div>
             <input id="geo-upload" type="file" accept="image/*" capture="environment" style={{ display: 'none' }} onChange={(e) => setPhoto(e.target.files[0])} />

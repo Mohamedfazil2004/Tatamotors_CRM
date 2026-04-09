@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import api from '../services/apiClient';
 import toast from 'react-hot-toast';
+import { ASSET_BASE_URL } from '../config/api';
 
 // REUSABLE COMPONENTS
 function DetailRow({ label, value, icon: Icon }) {
@@ -84,10 +85,10 @@ function DSEViewModal({ lead, onClose }) {
             <div style={{ marginTop: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
                 <Image size={15} color="var(--tata-blue)" />
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--tata-blue)', letterSpacing: 0.5 }}>FIELD VISIT PHOTO</span>
+                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--tata-blue)', letterSpacing: 0.5 }}>GEO TAG PHOTO</span>
               </div>
-              <a href={lead.jio_tag_photo} target="_blank" rel="noreferrer">
-                <img src={lead.jio_tag_photo} alt="Jio Tag" style={{ width: '100%', borderRadius: 12, boxShadow: 'var(--shadow-sm)', border: '1px solid var(--grey-100)' }} onError={(e) => e.target.style.display='none'} />
+              <a href={`${ASSET_BASE_URL}${lead.jio_tag_photo}`} target="_blank" rel="noreferrer">
+                <img src={`${ASSET_BASE_URL}${lead.jio_tag_photo}`} alt="Jio Tag" style={{ width: '100%', borderRadius: 12, boxShadow: 'var(--shadow-sm)', border: '1px solid var(--grey-100)' }} onError={(e) => e.target.style.display='none'} />
               </a>
             </div>
           )}

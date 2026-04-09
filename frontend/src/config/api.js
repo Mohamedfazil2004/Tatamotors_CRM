@@ -17,6 +17,6 @@ const RAILWAY_URL = "https://tatacrm-production.up.railway.app/api";
 const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : RAILWAY_URL);
 
 // Create a safe URL for resolving static assets (images, uploads)
-export const ASSET_BASE_URL = API_BASE_URL.replace(/\/api$/, '') || 'https://tatacrm-production.up.railway.app';
+export const ASSET_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, '');
 
 export default API_BASE_URL;

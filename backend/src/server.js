@@ -50,23 +50,10 @@ const buildAllowedOrigins = () => {
 const allowedOrigins = buildAllowedOrigins();
 
 app.use(cors({
-  origin: (origin, callback) => {
-    // Allow server-to-server / curl / mobile requests with no Origin header
-    if (!origin) return callback(null, true);
-    
-    const isAllowed = allowedOrigins.includes(origin) || 
-                     origin.endsWith('.vercel.app') || 
-                     process.env.NODE_ENV !== 'production';
-
-    if (isAllowed) {
-      return callback(null, true);
-    }
-    
-    return callback(new Error(`CORS policy: origin '${origin}' is not allowed`), false);
-  },
+  origin: true, // Dynamically allow any origin (e.g. any vercel preview URL)
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept']
 }));
 
 app.use(express.json());

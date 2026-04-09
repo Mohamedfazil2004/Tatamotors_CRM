@@ -16,4 +16,7 @@ const RAILWAY_URL = "https://tatacrm-production.up.railway.app/api";
 // In local dev (import.meta.env.DEV), default to '/api' to use the vite proxy
 const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : RAILWAY_URL);
 
+// Create a safe URL for resolving static assets (images, uploads)
+export const ASSET_BASE_URL = API_BASE_URL.replace(/\/api$/, '') || 'https://tatacrm-production.up.railway.app';
+
 export default API_BASE_URL;

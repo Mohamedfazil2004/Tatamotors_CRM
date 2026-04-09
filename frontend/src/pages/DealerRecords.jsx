@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import api from '../services/apiClient';
 import toast from 'react-hot-toast';
+import { ASSET_BASE_URL } from '../config/api';
 
 function StatCard({ label, value, icon: Icon, color, sub }) {
   return (
@@ -428,7 +429,7 @@ export default function DealerRecords() {
                                     <button 
                                         className="btn btn-sm btn-secondary" 
                                         style={{ fontSize: '0.65rem', height: 28, padding: '0 10px', borderRadius: 8 }}
-                                        onClick={() => setPreviewImage(`http://localhost:5000${lead.jio_tag_photo}`)}
+                                        onClick={() => setPreviewImage(`${ASSET_BASE_URL}${lead.jio_tag_photo}`)}
                                     >
                                         View Image
                                     </button>

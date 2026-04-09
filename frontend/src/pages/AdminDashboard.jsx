@@ -130,7 +130,7 @@ export default function AdminDashboard() {
       <div className="dashboard-grid">
         {/* Status Overview — Refined side-by-side Design (Modified to col-6) */}
         {/* Status Overview — Centered balanced layout */}
-        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 320, display: 'flex', flexDirection: 'column' }}>
+        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 340, display: 'flex', flexDirection: 'column' }}>
           <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
             <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <Activity size={16} color="var(--tata-blue)" /> Status Overview

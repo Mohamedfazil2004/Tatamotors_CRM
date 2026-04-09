@@ -91,40 +91,49 @@ export default function DealerDashboard() {
 
       {/* Charts row — side-by-side on desktop, stacked on mobile */}
       <div className="dashboard-grid" style={{ gap: '20px' }}>
-        {/* Lead Status */}
-        <div className="card col-6" style={{ height: 340, display: 'flex', flexDirection: 'column' }}>
-          <div className="card-header" style={{ padding: '16px 20px' }}>
-            <div className="card-title" style={{ fontSize: '0.9rem' }}>Lead Status Overview</div>
+        {/* Lead Status Overview — Replicated Admin UI */}
+        <div className="card col-6" style={{ height: 340, display: 'flex', flexDirection: 'column', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18 }}>
+          <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
+            <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Activity size={16} color="var(--tata-blue)" /> Status Overview
+            </div>
           </div>
-          <div className="card-body" style={{ flex: 1, padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <ResponsiveContainer width="100%" height={180}>
-              <PieChart>
-                <Pie data={data?.status_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius={50} outerRadius={72} paddingAngle={4}>
-                  {(data?.status_distribution || []).map((e, i) => (
-                    <Cell key={i} fill={STATUS_COLORS[e.status] || '#ccc'} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginTop: 12 }}>
-              {(data?.status_distribution || []).map((d, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 10px', background: 'var(--grey-50)', borderRadius: 8 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: STATUS_COLORS[d.status] }} />
-                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--grey-600)' }}>{d.status}</span>
-                  </div>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 800 }}>{d.count}</span>
-                </div>
-              ))}
+          <div className="card-body" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', padding: '10px 24px' }}>
+            <div style={{ position: 'relative', width: '100%', maxWidth: 260, height: 200 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={data?.status_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={4} stroke="none">
+                    {(data?.status_distribution || []).map((entry, i) => (
+                      <Cell key={i} fill={STATUS_COLORS[entry.status] || '#ccc'} />
+                    ))}
+                  </Pie>
+                  <Tooltip contentStyle={{ borderRadius: 12, border: 'none', boxShadow: 'var(--shadow-lg)' }} />
+                </PieChart>
+              </ResponsiveContainer>
+              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.55rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>Total Leads</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.status_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
+              </div>
+            </div>
+            
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 140, marginLeft: 20 }}>
+               {(data?.status_distribution || []).map((item, i) => (
+                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: STATUS_COLORS[item.status] || '#ccc' }} />
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--grey-600)' }}>{item.status}</span>
+                    <span style={{ marginLeft: 'auto', fontSize: '0.75rem', fontWeight: 800, color: 'var(--tata-blue)' }}>{item.count}</span>
+                 </div>
+               ))}
             </div>
           </div>
         </div>
 
         {/* Telecaller Remark Section — Aligned with Admin UI */}
-        <div className="card col-6" style={{ height: 340, display: 'flex', flexDirection: 'column' }}>
-          <div className="card-header" style={{ padding: '16px 20px' }}>
-            <div className="card-title" style={{ fontSize: '0.9rem' }}>Telecaller Remarks</div>
+        <div className="card col-6" style={{ height: 340, display: 'flex', flexDirection: 'column', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18 }}>
+          <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
+            <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <MessageSquare size={16} color="var(--tata-blue)" /> Telecaller Remark
+            </div>
           </div>
           <div className="card-body" style={{ display: 'flex', gap: 15, padding: '20px', alignItems: 'center', flex: 1, overflow: 'hidden' }}>
             {/* LEFT SIDE: DONUT CHART */}

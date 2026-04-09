@@ -129,10 +129,45 @@ export default function AdminDashboard() {
 
       <div className="dashboard-grid">
         {/* Status Overview — Refined side-by-side Design (Modified to col-6) */}
+        {/* Status Overview — Centered balanced layout */}
+        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 320, display: 'flex', flexDirection: 'column' }}>
+          <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
+            <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Activity size={16} color="var(--tata-blue)" /> Status Overview
+            </div>
+          </div>
+          <div className="card-body" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', padding: '10px 24px' }}>
+            <div style={{ position: 'relative', width: '100%', maxWidth: 260, height: 200 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={data?.status_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={4} stroke="none">
+                    {(data?.status_distribution || []).map((entry, i) => (
+                      <Cell key={i} fill={STATUS_COLORS[entry.status] || COLORS[i % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip contentStyle={{ borderRadius: 12, border: 'none', boxShadow: 'var(--shadow-lg)' }} />
+                </PieChart>
+              </ResponsiveContainer>
+              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.55rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>Total Leads</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.status_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
+              </div>
+            </div>
+            {/* Status Legend - Balanced side list if needed, or centered bottom */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 140, marginLeft: 20 }}>
+               {(data?.status_distribution || []).map((item, i) => (
+                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: STATUS_COLORS[item.status] || COLORS[i % COLORS.length] }} />
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--grey-600)' }}>{item.status}</span>
+                    <span style={{ marginLeft: 'auto', fontSize: '0.75rem', fontWeight: 800, color: 'var(--tata-blue)' }}>{item.count}</span>
+                 </div>
+               ))}
+            </div>
+          </div>
+        </div>
 
-
-        {/* Telecaller Remark — Full-Width Split View */}
-        <div className="card col-12" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 340, display: 'flex', flexDirection: 'column' }}>
+        {/* Telecaller Remark — Forced Side-by-Side Split View */}
+        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 340, display: 'flex', flexDirection: 'column' }}>
           <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
             <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <MessageSquare size={16} color="var(--tata-blue)" /> Telecaller Remark
@@ -181,7 +216,7 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
-        </div>    </div>
+        </div>
 
         {/* Dealer Graph — Spacing Fix */}
         <div className="card col-12">

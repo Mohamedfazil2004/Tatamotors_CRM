@@ -129,94 +129,84 @@ export default function AdminDashboard() {
 
       <div className="dashboard-grid">
         {/* Status Overview — Refined side-by-side Design (Modified to col-6) */}
-        {/* Status Overview — Forced Horizontal Design */}
-        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 420, display: 'flex', flexDirection: 'column' }}>
-          <div className="card-header" style={{ padding: '20px 24px', borderBottom: '1px solid var(--grey-50)' }}>
-            <div className="card-title" style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Activity size={18} color="var(--tata-blue)" /> Status Overview
+        {/* Status Overview — Centered balanced layout */}
+        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 320, display: 'flex', flexDirection: 'column' }}>
+          <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
+            <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Activity size={16} color="var(--tata-blue)" /> Status Overview
             </div>
           </div>
-          <div className="card-body" style={{ display: 'flex', gap: 24, padding: '24px', alignItems: 'center', flex: 1, minHeight: 0 }}>
-            {/* LEFT SIDE: DONUT CHART (50%) */}
-            <div style={{ flex: 1, position: 'relative', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <div style={{ width: '100%', height: 260 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie data={data?.status_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={4} stroke="none">
-                      {(data?.status_distribution || []).map((entry, i) => (
-                        <Cell key={i} fill={STATUS_COLORS[entry.status] || COLORS[i % COLORS.length]} />
-                      ))}
-                    </Pie>
-                    <Tooltip contentStyle={{ borderRadius: 12, border: 'none', boxShadow: 'var(--shadow-lg)' }} />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center', pointerEvents: 'none' }}>
-                <div style={{ fontSize: '0.65rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.8 }}>Leads</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.status_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
+          <div className="card-body" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', padding: '10px 24px' }}>
+            <div style={{ position: 'relative', width: '100%', maxWidth: 260, height: 200 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={data?.status_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={4} stroke="none">
+                    {(data?.status_distribution || []).map((entry, i) => (
+                      <Cell key={i} fill={STATUS_COLORS[entry.status] || COLORS[i % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip contentStyle={{ borderRadius: 12, border: 'none', boxShadow: 'var(--shadow-lg)' }} />
+                </PieChart>
+              </ResponsiveContainer>
+              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.55rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>Total Leads</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.status_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
               </div>
             </div>
-            {/* RIGHT SIDE: STATUS LIST (50%) */}
-            <div style={{ flex: 1, maxHeight: '100%', overflowY: 'auto', paddingRight: 4 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {(data?.status_distribution || []).map((item, i) => {
-                  const total = (data?.status_distribution || []).reduce((a, b) => a + b.count, 0);
-                  const percent = total > 0 ? Math.round((item.count / total) * 100) : 0;
-                  return (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', background: 'var(--grey-50)', borderRadius: 12, border: '1px solid var(--grey-100)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <div style={{ width: 10, height: 10, borderRadius: '50%', background: STATUS_COLORS[item.status] || COLORS[i % COLORS.length] }} />
-                        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--grey-700)' }}>{item.status}</span>
-                      </div>
-                      <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--tata-blue)' }}>{percent}%</span>
-                    </div>
-                  );
-                })}
-              </div>
+            {/* Status Legend - Balanced side list if needed, or centered bottom */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 140, marginLeft: 20 }}>
+               {(data?.status_distribution || []).map((item, i) => (
+                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: STATUS_COLORS[item.status] || COLORS[i % COLORS.length] }} />
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--grey-600)' }}>{item.status}</span>
+                    <span style={{ marginLeft: 'auto', fontSize: '0.75rem', fontWeight: 800, color: 'var(--tata-blue)' }}>{item.count}</span>
+                 </div>
+               ))}
             </div>
           </div>
         </div>
 
-        {/* Telecaller Remark — Standardized side-by-side Layout (also c        {/* Telecaller Remark — Forced Horizontal Design */}
-        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 420, display: 'flex', flexDirection: 'column' }}>
-          <div className="card-header" style={{ padding: '20px 24px', borderBottom: '1px solid var(--grey-50)' }}>
-            <div className="card-title" style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <MessageSquare size={18} color="var(--tata-blue)" /> Telecaller Remark
+        {/* Telecaller Remark — Standardized side-by-side Layout (also c        {/* Telecaller Remark — High-Density Two-Column Layout */}
+        <div className="card col-6" style={{ border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', borderRadius: 18, height: 320, display: 'flex', flexDirection: 'column' }}>
+          <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--grey-50)' }}>
+            <div className="card-title" style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--grey-900)', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <MessageSquare size={16} color="var(--tata-blue)" /> Telecaller Remark
             </div>
           </div>
-          <div className="card-body" style={{ display: 'flex', gap: 24, padding: '24px', alignItems: 'center', flex: 1, minHeight: 0 }}>
-            {/* LEFT SIDE: DONUT CHART (50%) */}
-            <div style={{ flex: 1, position: 'relative', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <div style={{ width: '100%', height: 260 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie data={data?.remark_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={3} stroke="none">
-                      {(data?.remark_distribution || []).map((entry, i) => (
-                        <Cell key={i} fill={COLORS[i % COLORS.length]} />
-                      ))}
-                    </Pie>
-                    <Tooltip contentStyle={{ borderRadius: 12, border: 'none', boxShadow: 'var(--shadow-lg)' }} />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center', pointerEvents: 'none' }}>
-                <div style={{ fontSize: '0.65rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.8 }}>Total</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.remark_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
+          <div className="card-body" style={{ display: 'grid', gridTemplateColumns: '180px 1fr', gap: 20, padding: '10px 24px', alignItems: 'center', height: '100%' }}>
+            {/* LEFT SIDE: DONUT CHART (Compact) */}
+            <div style={{ position: 'relative', height: 160 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={data?.remark_distribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" paddingAngle={3} stroke="none">
+                    {(data?.remark_distribution || []).map((entry, i) => (
+                      <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                    ))}
+                  </Pie>
+                </PieChart>
+              </ResponsiveContainer>
+              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.5rem', color: 'var(--grey-400)', fontWeight: 700, textTransform: 'uppercase' }}>Remark</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 900, color: 'var(--tata-blue)', lineHeight: 1 }}>{(data?.remark_distribution || []).reduce((a, b) => a + b.count, 0)}</div>
               </div>
             </div>
-            {/* RIGHT SIDE: REMARK LIST (50%) */}
-            <div style={{ flex: 1, maxHeight: '100%', overflowY: 'auto', paddingRight: 4 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {/* RIGHT SIDE: REMARK LIST — Two Columns Grid */}
+            <div style={{ height: '100%', display: 'flex', alignItems: 'center' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 12px', width: '100%' }}>
                 {(data?.remark_distribution || []).map((item, i) => {
                   const total = (data?.remark_distribution || []).reduce((a, b) => a + b.count, 0);
                   const percent = total > 0 ? Math.round((item.count / total) * 100) : 0;
                   return (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', background: 'var(--grey-50)', borderRadius: 12, border: '1px solid var(--grey-100)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 10, overflow: 'hidden' }}>
-                        <div style={{ width: 10, height: 10, borderRadius: '50%', background: COLORS[i % COLORS.length] }} />
-                        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--grey-700)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>{item.status}</span>
+                    <div key={i} style={{ 
+                      display: 'flex', alignItems: 'center', justifyContent: 'space-between', 
+                      padding: '8px 12px', background: 'var(--grey-50)', borderRadius: 8, 
+                      border: '1px solid var(--grey-100)', minWidth: 0 
+                    }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0, flex: 1 }}>
+                        <div style={{ width: 6, height: 6, borderRadius: '50%', background: COLORS[i % COLORS.length], flexShrink: 0 }} />
+                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--grey-700)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }} title={item.status}>{item.status}</span>
                       </div>
-                      <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--tata-blue)' }}>{percent}%</span>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--tata-blue)', marginLeft: 6 }}>{percent}%</span>
                     </div>
                   );
                 })}

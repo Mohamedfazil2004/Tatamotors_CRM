@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer
 } from 'recharts';
-import { Phone, CheckCircle, TrendingUp, Users, Calendar, ArrowRight, Clock } from 'lucide-react';
+import { Phone, CheckCircle, TrendingUp, Users, Calendar, ArrowRight, Clock, MessageSquare, Activity } from 'lucide-react';
 import api from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';

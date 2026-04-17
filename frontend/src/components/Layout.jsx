@@ -5,7 +5,6 @@ import {
   LayoutDashboard, Upload, Database, Building2, BarChart3,
   Settings, LogOut, TrendingUp, FileSpreadsheet, Menu, X, Users, Copy
 } from 'lucide-react';
-import InstallPWA from './InstallPWA';
 
 const adminNav = [
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -187,8 +186,7 @@ export default function Layout() {
         </main>
       </div>
 
-      {/* DSE-only Install UI */}
-      {user?.role === 'dse' && <InstallPWA />}
+      </div>
     </div>
   );
 }

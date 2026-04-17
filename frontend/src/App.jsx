@@ -25,7 +25,7 @@ function ProtectedRoute({ children, allowedRoles }) {
 }
 
 function AppRoutes() {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
@@ -49,17 +49,17 @@ function AppRoutes() {
   // Redirect root based on role
   const defaultRoute = (user.role === 'dealer' || user.role === 'dse') ? '/dealer-dashboard' : '/dashboard';
 
-  // PWA GUARD: Only DSE can use the standalone app
-  if (isStandalone && user.role !== 'dse') {
+  // PWA GUARD: Enforce browser-only access for ALL users
+  if (isStandalone) {
     return (
       <div className="login-page" style={{ padding: 24, textAlign: 'center' }}>
         <div className="login-card" style={{ maxWidth: 400 }}>
           <div style={{ marginBottom: 20 }}>
             <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Tata_logo.svg" alt="Tata" style={{ height: 40, marginBottom: 12 }} />
-            <h3 style={{ color: 'var(--red-600)', marginBottom: 8 }}>Access Restricted</h3>
+            <h3 style={{ color: 'var(--red-600)', marginBottom: 8 }}>Browser-Only Portal</h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--grey-600)', lineHeight: 1.6 }}>
-              The <strong>DSE Mobile App</strong> is exclusively for Sales Executives. 
-              Admins and Dealers must use the desktop browser to access the full CRM Portal.
+              The <strong>Tata Motors CRM</strong> must be accessed through a standard web browser for optimal performance and security. 
+              Standalone app access is currently disabled.
             </p>
           </div>
           <div style={{ background: 'var(--grey-50)', padding: 16, borderRadius: 12, marginBottom: 20 }}>
@@ -67,9 +67,29 @@ function AppRoutes() {
               Please close this app and open <strong>tata-crm-eight.vercel.app</strong> in Chrome or Safari.
             </p>
           </div>
-          <button onClick={() => window.location.href = window.location.origin} className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-            Go to Browser Version
-          </button>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <button onClick={() => {
+              logout();
+            }} className="btn btn-outline" style={{ width: '100%', justifyContent: 'center', borderColor: 'var(--red-600)', color: 'var(--red-600)' }}>
+              Redirect to Login Page
+            </button>
+            <a 
+              href="https://tata-crm-eight.vercel.app/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="btn btn-primary" 
+              style={{ width: '100%', justifyContent: 'center', display: 'flex', textDecoration: 'none' }}
+              onClick={(e) => {
+                // Try to force intent on Android
+                if (/android/i.test(navigator.userAgent)) {
+                  e.preventDefault();
+                  window.location.href = "intent://tata-crm-eight.vercel.app/#Intent;scheme=https;package=com.android.chrome;end";
+                }
+              }}
+            >
+              Open in Chrome Browser
+            </a>
+          </div>
         </div>
       </div>
     );

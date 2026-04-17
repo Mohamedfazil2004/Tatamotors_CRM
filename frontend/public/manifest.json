@@ -28,13 +28,13 @@
       "purpose": "maskable"
     }
   ],
-  "start_url": "/",
+  "start_url": "/dse-app",
   "display": "standalone",
   "theme_color": "#003A8F",
   "background_color": "#ffffff",
   "orientation": "portrait",
   "id": "tata-motors-dse-portal",
-  "scope": "/",
+  "scope": "/dse-app",
   "launch_handler": {
     "client_mode": "navigate-new"
   }
